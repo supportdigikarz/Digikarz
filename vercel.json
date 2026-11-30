@@ -1,14 +1,20 @@
 {
   "framework": null,
-  "buildCommand": "",
-  "outputDirectory": ".",
+  "buildCommand": "cd source && npm run build",
+  "outputDirectory": "source/dist",
   "cleanUrls": true,
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "digikarz-source.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "digikarz-source.vercel.app"
+        }
+      ],
       "destination": "https://digikarz.vercel.app/:path*",
       "permanent": true
     }
-  ]
+  ],
+  "installCommand": "cd source && npm install"
 }
