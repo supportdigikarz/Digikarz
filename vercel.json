@@ -2,5 +2,13 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": ".",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "digikarz-source.vercel.app" }],
+      "destination": "https://digikarz.vercel.app/:path*",
+      "permanent": true
+    }
+  ]
 }
