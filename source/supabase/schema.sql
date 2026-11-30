@@ -182,6 +182,10 @@ language sql stable security definer set search_path = public as $$
   where l.ref = upper(trim(p_ref)) and l.mobile = p_mobile limit 1;
 $$;
 
+revoke all on function public.my_role() from public, anon;
+revoke all on function public.my_team_id() from public, anon;
+grant execute on function public.my_role() to authenticated;
+grant execute on function public.my_team_id() to authenticated;
 revoke all on function public.submit_lead(jsonb) from public;
 revoke all on function public.track_lead(text, text) from public;
 grant execute on function public.submit_lead(jsonb) to anon, authenticated;
