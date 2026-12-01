@@ -211,3 +211,8 @@ grant execute on function public.submit_grievance(jsonb)         to anon, authen
 grant execute on function public.track_grievance(text, text)     to anon, authenticated;
 grant execute on function public.submit_data_request(jsonb)      to anon, authenticated;
 grant execute on function public.erase_lead_personal_data(uuid, text) to authenticated;
+
+-- pin search_path on small helper functions (security advisor)
+alter function public.lead_from_path(text) set search_path = public;
+alter function public.set_closed_at() set search_path = public;
+alter function public.gen_ticket(text) set search_path = public;
