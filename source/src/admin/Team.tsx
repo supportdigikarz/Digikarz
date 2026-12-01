@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { UserPlus, Pencil, KeyRound } from 'lucide-react';
-import { LIVE, ROLES, saveMember, statusOf, resetPassword, type Member, type Role } from '../lib/store';
+import { LIVE, ROLES, STAFF_ROLES, saveMember, statusOf, resetPassword, type Member, type Role } from '../lib/store';
 import { useAdmin, Panel, Modal, Switch, btnPrimary, sel, short } from './ui';
 
-const roleCls: Record<Role, string> = { admin: 'bg-navy text-ivory', manager: 'bg-ice text-navy', agent: 'bg-sand text-gold-dark' };
+const roleCls: Record<Role, string> = { admin: 'bg-navy text-ivory', manager: 'bg-ice text-navy', agent: 'bg-sand text-gold-dark', partner: 'bg-gold text-navy' };
 
 export default function Team() {
   const { me, team, leads, reload, toast } = useAdmin();
@@ -16,7 +16,7 @@ export default function Team() {
         {LIVE && <p className="mt-2 rounded-xl bg-ice px-3 py-2 text-[13px] text-navy">After adding someone here, create their login in Supabase → Authentication → Users → <b>Add user</b>, using the same email. Then open <b>Edit</b> on their card and tap <b>Send password link</b>: they get an email to choose their own password, and you never need to know it.</p>}
       </Panel>
       <div className="grid gap-3 md:grid-cols-2">
-        {team.map((t) => {
+        {team.filter((t) => t.role !== 'partner').map((t) => {
           const mine = leads.filter((l) => l.assigned_to === t.id); const d = mine.filter((l) => l.status === 'disbursed');
           return (
             <div key={t.id} className={`rounded-[20px] bg-white p-4 shadow-soft ring-1 ring-charcoal/5 ${t.active ? '' : 'opacity-55'}`}>
@@ -57,7 +57,7 @@ function MemberModal({ m, onClose, onSaved }: { m: Partial<Member> | null; onClo
         <div><label className="label" htmlFor="tm-n">Full name</label><input id="tm-n" className={sel} value={f.name || ''} onChange={(e) => setF({ ...f, name: e.target.value })} aria-invalid={tried && eN} />{tried && eN && <p className="err">Enter a name.</p>}</div>
         <div><label className="label" htmlFor="tm-e">Work email (used to sign in)</label><input id="tm-e" type="email" className={sel} value={f.email || ''} onChange={(e) => setF({ ...f, email: e.target.value })} aria-invalid={tried && eE} />{tried && eE && <p className="err">Enter a valid email.</p>}</div>
         <div><label className="label" htmlFor="tm-p">Phone (optional)</label><input id="tm-p" className={sel} inputMode="numeric" value={f.phone || ''} onChange={(e) => setF({ ...f, phone: e.target.value.replace(/\D/g, '').slice(0, 10) })} /></div>
-        <div><label className="label" htmlFor="tm-r">Role</label><select id="tm-r" className={sel} value={f.role || 'agent'} disabled={self} onChange={(e) => setF({ ...f, role: e.target.value as Role })}>{Object.entries(ROLES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>{self && <p className="mt-1 text-[12px] text-charcoal/55">You can’t change your own role.</p>}</div>
+        <div><label className="label" htmlFor="tm-r">Role</label><select id="tm-r" className={sel} value={f.role || 'agent'} disabled={self} onChange={(e) => setF({ ...f, role: e.target.value as Role })}>{STAFF_ROLES.map((k) => <option key={k} value={k}>{ROLES[k]}</option>)}</select>{self && <p className="mt-1 text-[12px] text-charcoal/55">You can’t change your own role.</p>}</div>
         {m?.id && <div className="flex items-center justify-between rounded-xl bg-white px-3 py-2.5"><span className="text-[14px] font-semibold">Can sign in (active)</span><Switch label="Active" on={f.active !== false} disabled={self} onChange={(v) => setF({ ...f, active: v })} /></div>}
         {m?.id && LIVE && <PasswordLink email={m.email || ''} />}
         {err && <p className="err">{err}</p>}

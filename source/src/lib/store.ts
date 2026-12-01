@@ -37,8 +37,8 @@ export const statusOf = (s: Status) => STATUSES.find((x) => x.id === s)!;
 export const statusLabel = (s: Status, p?: Product) => (p === 'card' ? statusOf(s).card : statusOf(s).label);
 export const PIPELINE: Status[] = ['new', 'contacted', 'docs_pending', 'sent_to_bank', 'approved', 'disbursed'];
 
-export type Source = 'apply' | 'quick_form' | 'card_form' | 'contact' | 'manual';
-export const SOURCES: Record<Source, string> = { apply: 'Full application', quick_form: 'Quick form', card_form: 'Card enquiry', contact: 'Contact page', manual: 'Added by team' };
+export type Source = 'apply' | 'quick_form' | 'card_form' | 'contact' | 'manual' | 'partner';
+export const SOURCES: Record<Source, string> = { apply: 'Full application', quick_form: 'Quick form', card_form: 'Card enquiry', contact: 'Contact page', manual: 'Added by team', partner: 'Partner' };
 
 export interface Lead {
   id: string; ref: string; created_at: string; updated_at: string;
@@ -50,22 +50,25 @@ export interface Lead {
   status: Status; assigned_to?: string | null; follow_up?: string | null;
   lender?: string | null; sanctioned_amount?: number | null; disbursed_amount?: number | null;
   consent_comms?: boolean | null;
+  partner_id?: string | null;
 }
 export type NewLead = Omit<Lead, 'id' | 'ref' | 'created_at' | 'updated_at' | 'status'> & { status?: Status };
 
 export type ActivityKind = 'created' | 'status' | 'assign' | 'note' | 'update' | 'call';
 export interface Activity { id: string; lead_id: string; created_at: string; actor: string; kind: ActivityKind; text: string }
 
-export type Role = 'admin' | 'manager' | 'agent';
-export const ROLES: Record<Role, string> = { admin: 'Admin', manager: 'Manager', agent: 'Agent' };
-export interface Member { id: string; name: string; email: string; phone?: string | null; role: Role; active: boolean; created_at: string }
+export type Role = 'admin' | 'manager' | 'agent' | 'partner';
+export const ROLES: Record<Role, string> = { admin: 'Admin', manager: 'Manager', agent: 'Agent', partner: 'Partner' };
+/** Roles for DigiKarz staff (partners are managed on the Partners page). */
+export const STAFF_ROLES: Role[] = ['admin', 'manager', 'agent'];
+export interface Member { id: string; name: string; email: string; phone?: string | null; role: Role; active: boolean; created_at: string; partner_id?: string | null }
 
 export interface ProductSetting { id: string; visible: boolean; popular?: boolean | null; apply_url?: string | null }
 
-export const can = (m: Member | null, what: 'all_leads' | 'assign' | 'delete' | 'products' | 'team' | 'export') => {
+export const can = (m: Member | null, what: 'all_leads' | 'assign' | 'delete' | 'products' | 'team' | 'export' | 'partners' | 'payouts' | 'rates' | 'audit') => {
   if (!m) return false;
   if (m.role === 'admin') return true;
-  if (m.role === 'manager') return what !== 'team' && what !== 'delete';
+  if (m.role === 'manager') return !['team', 'delete', 'rates', 'audit'].includes(what);
   return false;
 };
 
@@ -98,6 +101,11 @@ async function sb() {
   return _sbReady;
 }
 const must = <T,>(r: { data: T; error: any }) => { if (r.error) throw new Error(r.error.message); return r.data; };
+/** Shared with lib/dsa.ts (partners, payouts, audit). */
+export const internals = { sb: () => sb(), ls, must, uid, now };
+/** Demo mode only: lets lib/dsa.ts create commissions when a lead is marked disbursed (LIVE mode does this in the database). */
+export const demoHooks: { afterLeadWrite?: (l: Lead) => void } = {};
+const afterWrite = (ids: string[]) => { if (LIVE || !demoHooks.afterLeadWrite) return; ls.get<Lead[]>(K.leads, []).filter((l) => ids.includes(l.id)).forEach(demoHooks.afterLeadWrite); };
 
 /* ───────── demo seed (clearly fake people and numbers) ───────── */
 function seed() {
@@ -269,12 +277,13 @@ export async function updateLead(id: string, patch: Partial<Lead>, actor: string
     must(await c.from('leads').update(p).eq('id', id));
   } else {
     ls.set(K.leads, ls.get<Lead[]>(K.leads, []).map((l) => (l.id === id ? { ...l, ...p, updated_at: now() } : l)));
+    afterWrite([id]);
   }
   for (const g of logs) await addActivity(id, g.kind, g.text, actor);
 }
 export async function bulkUpdate(ids: string[], patch: Partial<Lead>, actor: string, text: string, kind: ActivityKind) {
   if (LIVE) { const c = await sb(); must(await c.from('leads').update(patch).in('id', ids)); }
-  else ls.set(K.leads, ls.get<Lead[]>(K.leads, []).map((l) => (ids.includes(l.id) ? { ...l, ...patch, updated_at: now() } : l)));
+  else { ls.set(K.leads, ls.get<Lead[]>(K.leads, []).map((l) => (ids.includes(l.id) ? { ...l, ...patch, updated_at: now() } : l))); afterWrite(ids); }
   for (const id of ids) await addActivity(id, kind, text, actor);
 }
 export async function createLead(input: NewLead, actor: string): Promise<Lead> {
@@ -286,6 +295,7 @@ export async function createLead(input: NewLead, actor: string): Promise<Lead> {
   }
   const l: Lead = { status: 'new', ...input, id: uid(), ref: genRef(), created_at: now(), updated_at: now() } as Lead;
   ls.set(K.leads, [l, ...ls.get<Lead[]>(K.leads, [])]);
+  afterWrite([l.id]);
   await addActivity(l.id, 'created', 'Lead added by ' + actor, actor);
   return l;
 }
@@ -301,7 +311,7 @@ export async function listMembers(): Promise<Member[]> {
   seed(); return ls.get<Member[]>(K.team, []);
 }
 export async function saveMember(m: Partial<Member> & { name: string; email: string; role: Role }): Promise<void> {
-  const row = { name: m.name.trim(), email: m.email.trim().toLowerCase(), phone: m.phone || null, role: m.role, active: m.active ?? true };
+  const row = { name: m.name.trim(), email: m.email.trim().toLowerCase(), phone: m.phone || null, role: m.role, active: m.active ?? true, partner_id: m.role === 'partner' ? m.partner_id ?? null : null };
   if (LIVE) {
     const c = await sb();
     if (m.id) must(await c.from('team').update(row).eq('id', m.id)); else must(await c.from('team').insert(row));
@@ -320,7 +330,7 @@ export async function saveProductSetting(s: ProductSetting) {
 }
 
 /* ───────── demo tools ───────── */
-export function resetDemo() { Object.values(K).forEach(ls.del); seed(); }
+export function resetDemo() { Object.values(K).forEach(ls.del); ['dk_partners', 'dk_lenders', 'dk_rules', 'dk_comm', 'dk_audit', 'dk_dsa_seeded_v1'].forEach(ls.del); seed(); }
 
 /* ───────── CSV export ───────── */
 export function toCSV(rows: Lead[], team: Member[]) {

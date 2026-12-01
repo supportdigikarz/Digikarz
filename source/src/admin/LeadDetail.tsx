@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { listLenders, listPartners, listCommissions, LENDER_STATUS, PAY_STATUS, type Lender, type Partner, type Commission } from '../lib/dsa';
 import { ArrowLeft, Phone, MessageCircle, Mail, Copy, Trash2, Send, Loader2, Pencil } from 'lucide-react';
 import { Link, useRouter } from '../lib/router';
 import { PRODUCTS, SOURCES, STATUSES, PIPELINE, can, listActivity, addActivity, updateLead, deleteLead, statusLabel, statusOf, type Activity, type Lead, type Status } from '../lib/store';
@@ -15,7 +16,18 @@ export default function LeadDetail({ id }: { id: string }) {
   const [editing, setEditing] = useState(false);
   const loadActs = () => listActivity(id).then(setActs).catch(() => setActs([]));
   useEffect(() => { loadActs(); }, [id]);
-  useEffect(() => { if (lead) setWork({ assigned_to: lead.assigned_to ?? '', follow_up: lead.follow_up ?? '', lender: lead.lender ?? '', sanctioned_amount: lead.sanctioned_amount ?? null, disbursed_amount: lead.disbursed_amount ?? null }); }, [lead?.id, lead?.updated_at]);
+  const [lenders, setLenders] = useState<Lender[]>([]);
+  const [partners, setPartners] = useState<Partner[]>([]);
+  const [comm, setComm] = useState<Commission | null>(null);
+  useEffect(() => {
+    listLenders().then(setLenders).catch(() => setLenders([]));
+    if (can(me, 'partners')) listPartners().then(setPartners).catch(() => setPartners([]));
+  }, []);
+  useEffect(() => {
+    if (can(me, 'payouts') && lead?.status === 'disbursed') listCommissions().then((c) => setComm(c.find((x) => x.lead_id === id) ?? null)).catch(() => setComm(null));
+    else setComm(null);
+  }, [id, lead?.status, lead?.updated_at]);
+  useEffect(() => { if (lead) setWork({ assigned_to: lead.assigned_to ?? '', follow_up: lead.follow_up ?? '', lender: lead.lender ?? '', sanctioned_amount: lead.sanctioned_amount ?? null, disbursed_amount: lead.disbursed_amount ?? null, partner_id: lead.partner_id ?? '' }); }, [lead?.id, lead?.updated_at]);
 
   if (!lead) return loading ? <div className="grid h-60 place-items-center"><Loader2 className="size-6 animate-spin text-navy" /></div> : (
     <Panel><p className="text-[15px]">This lead was not found, or it isn’t assigned to you.</p><Link to="admin/leads" className="mt-3 inline-block font-semibold text-sapphire">Back to leads</Link></Panel>
@@ -32,11 +44,13 @@ export default function LeadDetail({ id }: { id: string }) {
     const patch: Partial<Lead> = {
       assigned_to: (work.assigned_to as string) || null, follow_up: (work.follow_up as string) || null, lender: (work.lender as string)?.trim() || null,
       sanctioned_amount: work.sanctioned_amount || null, disbursed_amount: work.disbursed_amount || null,
+      ...(can(me, 'partners') ? { partner_id: (work.partner_id as string) || null } : {}),
     };
     const logs: { kind: 'assign' | 'update'; text: string }[] = [];
     if ((patch.assigned_to || null) !== (lead.assigned_to || null)) logs.push({ kind: 'assign', text: patch.assigned_to ? `Assigned to ${team.find((t) => t.id === patch.assigned_to)?.name}` : 'Assignment removed' });
     if ((patch.follow_up || null) !== (lead.follow_up || null)) logs.push({ kind: 'update', text: patch.follow_up ? `Follow-up set for ${new Date(patch.follow_up).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}` : 'Follow-up cleared' });
     if ((patch.lender || null) !== (lead.lender || null)) logs.push({ kind: 'update', text: `Lender: ${patch.lender || '—'}` });
+    if ('partner_id' in patch && (patch.partner_id || null) !== (lead.partner_id || null)) logs.push({ kind: 'update', text: patch.partner_id ? `Partner: ${partners.find((p) => p.id === patch.partner_id)?.name}` : 'Partner removed' });
     if ((patch.sanctioned_amount || null) !== (lead.sanctioned_amount || null)) logs.push({ kind: 'update', text: `Sanctioned amount: ${rupees(patch.sanctioned_amount)}` });
     if ((patch.disbursed_amount || null) !== (lead.disbursed_amount || null)) logs.push({ kind: 'update', text: `Disbursed amount: ${rupees(patch.disbursed_amount)}` });
     if (!logs.length) { toast('Nothing changed'); return; }
@@ -86,12 +100,23 @@ export default function LeadDetail({ id }: { id: string }) {
         </div>
       </Panel>
 
+      {comm && <Panel title="Commission" action={<Link to="admin/payouts" className="text-[13px] font-semibold text-sapphire">Open payouts</Link>}>
+          <div className="grid grid-cols-2 gap-3 text-[13.5px] sm:grid-cols-4">
+            <div className="rounded-xl bg-ivory p-3"><p className="text-[16px] font-bold">{rupees(comm.commission_amount)}</p><p className="text-charcoal/55">From {comm.lender || 'lender'}{comm.rate_pct ? ` · ${comm.rate_pct}%` : ''}{comm.flat_amount ? ` + ${rupees(comm.flat_amount)}` : ''}</p></div>
+            <div className="rounded-xl bg-ivory p-3"><p className="font-bold">{LENDER_STATUS[comm.lender_status].label}</p><p className="text-charcoal/55">{comm.received_amount ? 'Received ' + rupees(comm.received_amount) : 'Lender payment'}</p></div>
+            <div className="rounded-xl bg-ivory p-3"><p className="text-[16px] font-bold">{comm.partner_id ? rupees(comm.partner_amount) : '—'}</p><p className="text-charcoal/55">{comm.partner_id ? `Partner payout · ${comm.partner_pct}%` : 'No partner'}</p></div>
+            <div className="rounded-xl bg-ivory p-3"><p className="font-bold">{PAY_STATUS[comm.partner_status].label}</p><p className="text-charcoal/55">Net {rupees(comm.commission_amount - comm.partner_amount)}</p></div>
+          </div>
+          {!comm.rate_pct && !comm.flat_amount && <p className="mt-2 text-[12.5px] text-[#8A4E12]">No rate was found for this lender and product. Add it under Payouts → Lenders & payout grid, or edit this commission by hand.</p>}
+        </Panel>}
+
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel title="Work on this lead">
           <div className="grid gap-3">
             {can(me, 'assign') && <div><label className="label" htmlFor="ld-as">Assigned to</label><select id="ld-as" className={sel} value={(work.assigned_to as string) || ''} onChange={(e) => setWork({ ...work, assigned_to: e.target.value })}><option value="">Not assigned</option>{team.filter((t) => t.active || t.id === lead.assigned_to).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select></div>}
             <div><label className="label" htmlFor="ld-fu">Next follow-up</label><div className="flex gap-2"><input id="ld-fu" type="date" className={sel} min={today()} value={(work.follow_up as string) || ''} onChange={(e) => setWork({ ...work, follow_up: e.target.value })} />{work.follow_up && <button className={btnGhost} onClick={() => setWork({ ...work, follow_up: '' })}>Clear</button>}</div></div>
-            <div><label className="label" htmlFor="ld-ln">Lender / bank</label><input id="ld-ln" list="ld-lenders" className={sel} value={(work.lender as string) || ''} onChange={(e) => setWork({ ...work, lender: e.target.value })} placeholder="e.g. HDFC Bank" /><datalist id="ld-lenders"><option value="HDFC Bank" /></datalist></div>
+            <div><label className="label" htmlFor="ld-ln">Lender / bank</label><input id="ld-ln" list="ld-lenders" className={sel} value={(work.lender as string) || ''} onChange={(e) => setWork({ ...work, lender: e.target.value })} placeholder="e.g. HDFC Bank" /><datalist id="ld-lenders">{(lenders.length ? lenders.filter((l) => l.active).map((l) => l.name) : ['HDFC Bank']).map((n) => <option key={n} value={n} />)}</datalist>{(work.lender as string)?.trim() && lenders.length > 0 && !lenders.some((l) => l.name.toLowerCase() === (work.lender as string).trim().toLowerCase()) && <p className="mt-1 text-[12px] text-[#8A4E12]">Not in your lender list, so no commission rate will be found for it.</p>}</div>
+            {can(me, 'partners') && <div><label className="label" htmlFor="ld-pt">Partner (connector / sub-DSA)</label><select id="ld-pt" className={sel} value={(work.partner_id as string) || ''} onChange={(e) => setWork({ ...work, partner_id: e.target.value })}><option value="">No partner (direct)</option>{partners.filter((p) => p.status !== 'suspended' || p.id === lead.partner_id).map((p) => <option key={p.id} value={p.id}>{p.name}{p.firm_name ? ' · ' + p.firm_name : ''}</option>)}</select></div>}
             {lead.product !== 'card' && lead.product !== 'other' && <div className="grid grid-cols-2 gap-3">
               <div><label className="label" htmlFor="ld-sa">Sanctioned (₹)</label><input id="ld-sa" className={sel} inputMode="numeric" value={money(work.sanctioned_amount)} onChange={(e) => setWork({ ...work, sanctioned_amount: toNum(e.target.value) })} /></div>
               <div><label className="label" htmlFor="ld-da">Disbursed (₹)</label><input id="ld-da" className={sel} inputMode="numeric" value={money(work.disbursed_amount)} onChange={(e) => setWork({ ...work, disbursed_amount: toNum(e.target.value) })} /></div>

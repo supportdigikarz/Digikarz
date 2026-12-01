@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Loader2, ShieldCheck, UserCog, Users, Headset } from 'lucide-react';
+import { Loader2, ShieldCheck, UserCog, Users, Headset, Handshake } from 'lucide-react';
+import { signInDemoPartner } from '../lib/dsa';
 import { LIVE, signIn, signInDemo, resetPassword, type Member, type Role } from '../lib/store';
 import { LogoMark } from '../components/Nav';
 import { zoomed } from './ui';
@@ -17,7 +18,7 @@ export default function Login({ onIn, notice = '' }: { onIn: (m: Member) => void
             if (!/^\S+@\S+\.\S+$/.test(email) || !pw) { setErr('Enter your email and password.'); return; }
             setBusy(true); try { onIn(await signIn(email, pw)); } catch (x: any) { setErr(x.message); } setBusy(false);
           }}>
-            <h1 className="text-[24px] font-bold">Team sign in</h1>
+            <h1 className="text-[24px] font-bold">Team & partner sign in</h1>
             <div><label className="label" htmlFor="ad-e">Work email</label><input id="ad-e" type="email" className="field" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
             <div><label className="label" htmlFor="ad-p">Password</label><input id="ad-p" type="password" className="field" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} /></div>
             {err && <p className="err" role="alert">{err}</p>}
@@ -27,7 +28,7 @@ export default function Login({ onIn, notice = '' }: { onIn: (m: Member) => void
               if (!/^\S+@\S+\.\S+$/.test(email)) { setErr('Type your email first, then tap “Forgot password”.'); return; }
               try { await resetPassword(email); setInfo('If this email is in the team, a reset link has been sent.'); setErr(''); } catch (x: any) { setErr(x.message); }
             }}>Forgot password?</button>
-            <p className="flex items-center gap-2 text-[12.5px] text-charcoal/55"><ShieldCheck className="size-4 text-sapphire" />Only people added to the DigiKarz team can sign in.</p>
+            <p className="flex items-center gap-2 text-[12.5px] text-charcoal/55"><ShieldCheck className="size-4 text-sapphire" />Only DigiKarz team members and approved partners can sign in.</p>
           </form>
         ) : (
           <div className="mt-8">
@@ -40,6 +41,10 @@ export default function Login({ onIn, notice = '' }: { onIn: (m: Member) => void
                   <span><span className="block text-[15.5px] font-bold">Continue as {t}</span><span className="block text-[13px] text-charcoal/60">{d}</span></span>
                 </button>
               ))}
+              <button onClick={() => onIn(signInDemoPartner())} className="flex min-h-16 items-center gap-3.5 rounded-2xl bg-ivory p-4 text-left ring-1 ring-charcoal/5 transition hover:ring-navy/30">
+                <span className="grid size-11 flex-none place-items-center rounded-xl bg-gold text-navy"><Handshake className="size-5" /></span>
+                <span><span className="block text-[15.5px] font-bold">Continue as Partner</span><span className="block text-[13px] text-charcoal/60">Partner portal: submit leads, see status and payouts</span></span>
+              </button>
             </div>
             <p className="mt-5 text-[12.5px] text-charcoal/55">When you connect Supabase, this screen becomes a secure email and password sign-in for your team.</p>
           </div>

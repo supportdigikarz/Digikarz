@@ -77,3 +77,37 @@ npm run build             # makes dist/index.html
 
 ## What is NOT stored
 PAN, date of birth, Aadhaar, bank details and documents are **not** saved. Documents are collected by your team through a secure channel after the call.
+
+---
+
+## Phase 1: partners, payouts and audit log
+
+Already applied to the live database. For a new Supabase project, run `supabase/phase1_partners_commissions.sql` in the SQL Editor **after** `schema.sql`. It only adds things and is safe to run again.
+
+### Lenders and payout grid
+Admin panel → **Payouts → Lenders & payout grid**.
+1. **Add lender** for every bank / NBFC you work with. Use exactly the same name on leads (the lead's "Lender / bank" field suggests names from this list).
+2. For each lender and product, enter what they pay you: a **% of the disbursed amount**, a **flat ₹ per case** (e.g. per card issued), or both. Only admins can change rates.
+
+### Commissions
+When a lead's status becomes **Disbursed**, the database creates its commission automatically from the grid (lender name + product), plus the partner's payout if the lead has a partner. Admin panel → **Payouts → Commissions**:
+- Track money from the lender: Expected → Invoiced → Received (invoice no., amount, date).
+- Track partner payouts: Pending → Approved → Paid (date, UTR). Tick several rows to approve or mark paid in one go.
+- **Export** gives an Excel-ready file for accounts / GST.
+- Editing amounts by hand stops automatic recalculation for that commission.
+
+### Partners (connectors / sub-DSAs)
+Admin panel → **Partners → Add partner**: name, type, mobile, email, PAN, GSTIN, bank account, IFSC and **payout %** (of the disbursed amount). A partner can only be **Active** once PAN and bank details are in. On a lead, pick the **Partner** who brought it.
+
+**Partner portal login** (admins only): open the partner → switch on **Partner portal login** → Save. Then create their login in Supabase → **Authentication → Users → Add user** with the same email, come back to the partner → **Send password link**. The partner signs in at `yourdomain/#admin` and sees only: their own leads (customer mobile shown as last 4 digits), their payouts, and a form to submit new leads with the customer's consent. They never see other leads, your commission rates or other partners.
+
+### Audit log
+Admin panel → **Audit log** (admins only). The database records every change to leads, team, partners, lenders, payout grid, commissions and products: who, when and what changed. PAN, bank account and mobile numbers are masked on screen.
+
+### Who sees what
+| | Admin | Manager | Agent | Partner |
+|---|---|---|---|---|
+| Partners (incl. PAN / bank) | ✔ edit | ✔ edit | – | own profile, masked |
+| Payout grid (rates) | ✔ edit | view | – | – |
+| Commissions | ✔ | ✔ | – | own payouts only |
+| Audit log | ✔ | – | – | – |

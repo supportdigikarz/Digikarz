@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { LayoutDashboard, ListChecks, Package, Users, Settings as Cog, LogOut, Globe, RefreshCw, Loader2, KeyRound } from 'lucide-react';
+import { LayoutDashboard, ListChecks, Package, Users, Settings as Cog, LogOut, Globe, RefreshCw, Loader2, KeyRound, Handshake, IndianRupee, ScrollText } from 'lucide-react';
 import { getSession, listLeads, listMembers, signOut, can, LIVE, ROLES, RECOVERY, type Lead, type Member } from '../lib/store';
 import { Link } from '../lib/router';
 import { LogoMark } from '../components/Nav';
@@ -12,6 +12,11 @@ import LeadDetail from './LeadDetail';
 import Products from './Products';
 import Team from './Team';
 import Settings from './Settings';
+import Partners from './Partners';
+import Payouts from './Payouts';
+import Audit from './Audit';
+import PartnerApp from './PartnerApp';
+import { seedDsa } from '../lib/dsa';
 
 /** A reset / invite link that failed (e.g. expired) lands with #error_code=…&error_description=… */
 const linkError = () => {
@@ -32,7 +37,9 @@ export default function AdminApp({ route }: { route: string }) {
   if (me === undefined) return <div style={zoomed} className="grid min-h-[var(--admin-vh)] place-items-center bg-ivory"><Loader2 className="size-6 animate-spin text-navy" /></div>;
   if (!me) return <Login onIn={setMe} notice={notice} />;
   if (recovering) return <SetPassword me={me} onDone={() => setRecovering(false)} />;
-  return <Shell me={me} route={route} onOut={async () => { await signOut(); setMe(null); }} />;
+  const out = async () => { await signOut(); setMe(null); };
+  if (me.role === 'partner') return <PartnerApp user={me} route={route} onOut={out} />;
+  return <Shell me={me} route={route} onOut={out} />;
 }
 
 function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => void }) {
@@ -43,7 +50,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
   const [err, setErr] = useState('');
   const reload = useCallback(async () => {
     setLoading(true);
-    try { const [l, t] = await Promise.all([listLeads(me), listMembers()]); setLeads(l); setTeam(t); setErr(''); }
+    try { seedDsa(); const [l, t] = await Promise.all([listLeads(me), listMembers()]); setLeads(l); setTeam(t); setErr(''); }
     catch (e: any) { setErr(e.message || 'Could not load data.'); }
     setLoading(false);
   }, [me]);
@@ -54,8 +61,11 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
   const nav = [
     { to: 'admin', id: 'dashboard', label: 'Dashboard', I: LayoutDashboard, show: true },
     { to: 'admin/leads', id: 'leads', label: 'Leads', I: ListChecks, show: true },
+    { to: 'admin/partners', id: 'partners', label: 'Partners', I: Handshake, show: can(me, 'partners') },
+    { to: 'admin/payouts', id: 'payouts', label: 'Payouts', I: IndianRupee, show: can(me, 'payouts') },
     { to: 'admin/products', id: 'products', label: 'Products', I: Package, show: can(me, 'products') },
     { to: 'admin/team', id: 'team', label: 'Team', I: Users, show: can(me, 'team') },
+    { to: 'admin/audit', id: 'audit', label: 'Audit log', I: ScrollText, show: can(me, 'audit') },
     { to: 'admin/settings', id: 'settings', label: 'Settings', I: Cog, show: true },
   ].filter((n) => n.show);
   const active = (id: string) => page === id || (id === 'leads' && page === 'lead');
@@ -67,10 +77,13 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
   else if (page === 'products' && can(me, 'products')) body = <Products />;
   else if (page === 'team' && can(me, 'team')) body = <Team />;
   else if (page === 'settings') body = <Settings onOut={onOut} />;
+  else if (page === 'partners' && can(me, 'partners')) body = <Partners />;
+  else if (page === 'payouts' && can(me, 'payouts')) body = <Payouts tab={parts[2]} />;
+  else if (page === 'audit' && can(me, 'audit')) body = <Audit />;
   else body = <Dashboard />;
 
   return (
-    <Ctx.Provider value={{ me, leads, team, loading, reload, toast }}>
+    <Ctx.Provider value={{ me, leads, team: team.filter((t) => t.role !== 'partner'), members: team, loading, reload, toast }}>
       <div style={zoomed} className="min-h-[var(--admin-vh)] bg-[#F4F2EC] font-sans text-charcoal lg:pl-[248px]">
         {/* desktop sidebar */}
         <aside className="fixed inset-y-0 left-0 hidden w-[248px] flex-col bg-navy p-4 text-ivory lg:flex">
@@ -107,9 +120,9 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
         </main>
 
         {/* mobile bottom nav */}
-        <nav className="fixed inset-x-0 bottom-0 z-40 grid border-t border-charcoal/10 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" style={{ gridTemplateColumns: `repeat(${nav.length}, 1fr)` }} aria-label="Admin">
+        <nav className="fixed inset-x-0 bottom-0 z-40 flex overflow-x-auto border-t border-charcoal/10 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur [scrollbar-width:none] lg:hidden" aria-label="Admin">
           {nav.map(({ to, id, label, I }) => (
-            <Link key={id} to={to} className={`relative flex min-h-[58px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${active(id) ? 'text-navy' : 'text-charcoal/50'}`}>
+            <Link key={id} to={to} className={`relative flex min-h-[58px] min-w-[76px] flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap text-[11px] font-semibold ${active(id) ? 'text-navy' : 'text-charcoal/50'}`}>
               <I className="size-5" />{label}
               {id === 'leads' && newCount > 0 && <span className="absolute right-[22%] top-1.5 min-w-4 rounded-full bg-[#C0392B] px-1 text-center text-[10px] font-bold text-white">{newCount}</span>}
               {active(id) && <span className="absolute top-0 h-0.5 w-8 rounded bg-gold" />}
