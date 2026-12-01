@@ -114,7 +114,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
         </header>
 
         <main className="w-full px-3.5 pb-28 pt-4 md:px-6 lg:px-8 lg:pb-12 lg:pt-7">
-          {!LIVE && <p className="mb-4 hidden rounded-2xl bg-sand px-4 py-2.5 text-[13px] text-[#5E4A26] ring-1 ring-gold/30 lg:block"><b>Demo mode.</b> Sample data saved only in this browser. Connect Supabase (see SETUP.md) to manage real leads.</p>}
+          {!LIVE && <p className="mb-4 hidden rounded-2xl bg-sand px-4 py-2.5 text-[13px] text-[#92400E] ring-1 ring-gold/30 lg:block"><b>Demo mode.</b> Sample data saved only in this browser. Connect Supabase (see SETUP.md) to manage real leads.</p>}
           {err && <p className="mb-4 rounded-2xl bg-[#FBE6E3] px-4 py-3 text-[14px] text-[#A2381F]">{err}</p>}
           {body}
         </main>

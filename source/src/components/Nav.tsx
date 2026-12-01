@@ -24,13 +24,13 @@ export function LogoMark({ size = 38, light = false }: { size?: number; light?: 
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden className="flex-none">
       <defs>
-        <linearGradient id="dk-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#A88A50" /><stop offset=".55" stopColor="#E8D5A8" /><stop offset="1" stopColor="#C6A76D" /></linearGradient>
+        <linearGradient id="dk-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#D97706" /><stop offset=".55" stopColor="#FDE68A" /><stop offset="1" stopColor="#FBBF24" /></linearGradient>
       </defs>
-      <rect width="40" height="40" rx="11" fill={light ? '#FAF9F6' : '#0B1F3F'} />
+      <rect width="40" height="40" rx="11" fill={light ? '#F5F8FF' : '#1E40AF'} />
       <rect x="5.5" y="12" width="3" height="3" rx=".6" fill="#4C7BC4" opacity=".55" />
       <rect x="5.5" y="18.5" width="3" height="3" rx=".6" fill="#4C7BC4" opacity=".8" />
       <rect x="5.5" y="25" width="3" height="3" rx=".6" fill="#4C7BC4" />
-      <path d="M12 9.5 H20.5 a10.5 10.5 0 0 1 0 21 H12 Z" fill="none" stroke={light ? '#0B1F3F' : '#FFFFFF'} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M12 9.5 H20.5 a10.5 10.5 0 0 1 0 21 H12 Z" fill="none" stroke={light ? '#1E40AF' : '#FFFFFF'} strokeWidth="3" strokeLinejoin="round" />
       <path d="M15.5 25.5 L19 21.5 L21.6 24 L26 18.6" fill="none" stroke="url(#dk-g)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M22.6 17.6 L27 17.4 L26.8 21.8 Z" fill="url(#dk-g)" />
     </svg>
@@ -50,7 +50,7 @@ export function Logo({ light = false, tagline = false, powered = true }: { light
         </span>
       </span>
       {tagline && (
-        <span lang="hi" className="ml-1 inline-block -skew-x-12 bg-navy px-2.5 py-[3px] text-[12px] leading-none text-[#E8D5A8]" style={{ fontFamily: '"Mukta", "Noto Sans Devanagari", sans-serif', fontWeight: 600 }}>
+        <span lang="hi" className="ml-1 inline-block -skew-x-12 bg-navy px-2.5 py-[3px] text-[12px] leading-none text-[#FDE68A]" style={{ fontFamily: '"Mukta", "Noto Sans Devanagari", sans-serif', fontWeight: 600 }}>
           <span className="inline-block skew-x-12">{TAGLINE}</span>
         </span>
       )}

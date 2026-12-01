@@ -38,9 +38,9 @@ export function Donut({ principal, interest }: { principal: number; interest: nu
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[150px] [&_span:first-child]:hidden">
       <svg viewBox="0 0 180 180" className="h-full w-full -rotate-90" aria-hidden>
-        <defs><linearGradient id="dn-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#E8D5A8" /><stop offset="1" stopColor="#A88A50" /></linearGradient></defs>
+        <defs><linearGradient id="dn-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FDE68A" /><stop offset="1" stopColor="#D97706" /></linearGradient></defs>
         <circle cx="90" cy="90" r={R} fill="none" stroke="url(#dn-g)" strokeWidth="18" />
-        <motion.circle cx="90" cy="90" r={R} fill="none" stroke="#0B1F3F" strokeWidth="18" strokeLinecap="butt"
+        <motion.circle cx="90" cy="90" r={R} fill="none" stroke="#1E40AF" strokeWidth="18" strokeLinecap="butt"
           strokeDasharray={C} animate={{ strokeDashoffset: C * (1 - pShare) }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">

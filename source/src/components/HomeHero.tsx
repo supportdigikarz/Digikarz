@@ -5,6 +5,12 @@ import { Btn } from './ui';
 import { ProductImage } from './PeopleArt';
 import { Link } from '../lib/router';
 
+/** One colour per shortcut: icon colour, soft background. */
+const QUICK_TONES: [string, string][] = [
+  ['#2563EB', '#E8F0FF'], ['#059669', '#E3F7EF'], ['#7C3AED', '#F1EAFE'], ['#DB2777', '#FDE8F2'],
+  ['#0891B2', '#E0F5FA'], ['#F97316', '#FFEEDF'], ['#4F46E5', '#ECEBFE'], ['#16A34A', '#E5F7EA'],
+];
+
 type Slide = { id: string; kicker: string; title: string; highlight: string; pill: string; cta: string; to: string; art: ReactNode };
 
 const Tile = ({ children }: { children: ReactNode }) => (
@@ -14,7 +20,7 @@ const Tile = ({ children }: { children: ReactNode }) => (
 const EmiArt = () => (
   <svg viewBox="0 0 220 170" className="w-full" aria-hidden>
     <defs>
-      <linearGradient id="ea-g" x1="0" x2="1"><stop offset="0" stopColor="#E8D5A8" /><stop offset="1" stopColor="#A88A50" /></linearGradient>
+      <linearGradient id="ea-g" x1="0" x2="1"><stop offset="0" stopColor="#FDE68A" /><stop offset="1" stopColor="#D97706" /></linearGradient>
     </defs>
     <path d="M30 140 A80 80 0 0 1 190 140" fill="none" stroke="rgba(255,255,255,.12)" strokeWidth="22" strokeLinecap="round" />
     <path d="M30 140 A80 80 0 0 1 150 70" fill="none" stroke="url(#ea-g)" strokeWidth="22" strokeLinecap="round" />
@@ -51,7 +57,7 @@ function Slider() {
     <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
       onKeyDown={(e) => { if (e.key === 'ArrowRight') go(i + 1); if (e.key === 'ArrowLeft') go(i - 1); }}
       role="region" aria-roledescription="carousel" aria-label="Featured products">
-      <div className="relative overflow-hidden rounded-[28px] bg-[linear-gradient(120deg,#0B1F3F_0%,#163261_55%,#24497F_100%)] shadow-lift">
+      <div className="relative overflow-hidden rounded-[28px] bg-[linear-gradient(120deg,#1E40AF_0%,#163261_55%,#2563EB_100%)] shadow-lift">
         <div className="pointer-events-none absolute -right-20 -top-20 size-72 rounded-full bg-[#4C7BC4]/30 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-24 left-10 size-64 rounded-full bg-gold/20 blur-3xl" aria-hidden />
         <AnimatePresence mode="wait" custom={dir} initial={false}>
@@ -64,8 +70,8 @@ function Slider() {
             aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}: ${s.kicker}`}>
             <div>
               <p className="text-[13px] font-bold text-gold">{s.kicker}</p>
-              <p className="mt-2 text-[clamp(21px,2vw,27px)] font-bold leading-tight text-white">{s.title}<br /><span className="text-[#E8D5A8]">{s.highlight}</span></p>
-              <span className="mt-4 inline-block -skew-x-12 bg-[#2F64C4] px-3 py-1.5 text-[13px] font-semibold text-white"><span className="inline-block skew-x-12">{s.pill}</span></span>
+              <p className="mt-2 text-[clamp(21px,2vw,27px)] font-bold leading-tight text-white">{s.title}<br /><span className="text-[#FDE68A]">{s.highlight}</span></p>
+              <span className="mt-4 inline-block -skew-x-12 bg-[#2563EB] px-3 py-1.5 text-[13px] font-semibold text-white"><span className="inline-block skew-x-12">{s.pill}</span></span>
               <div className="mt-6">
                 <Link to={s.to} className="inline-flex min-h-12 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-6 text-[15px] font-bold text-navy shadow-[0_10px_24px_-10px_rgba(0,0,0,.5)] transition-transform hover:-translate-y-0.5">{s.cta}<ChevronRight className="size-4" /></Link>
               </div>
@@ -114,7 +120,7 @@ export default function HomeHero() {
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
               {[[Percent, 'All loans and cards', 'in one place'], [Timer, 'Quick, easy', 'and fully online']].map(([I, a, b]: any) => (
                 <div key={a} className="flex items-center gap-4">
-                  <span className="grid size-14 flex-none place-items-center rounded-full bg-[radial-gradient(circle_at_30%_30%,#F3E3BC,#C6A76D_60%,#8C6F3C)] shadow-[0_8px_20px_-8px_rgba(140,111,60,.7)]">
+                  <span className="grid size-14 flex-none place-items-center rounded-full bg-[radial-gradient(circle_at_30%_30%,#FEF3C7,#FBBF24_60%,#B45309)] shadow-[0_8px_20px_-8px_rgba(140,111,60,.7)]">
                     <span className="grid size-10 place-items-center rounded-full bg-white/90"><I className="size-5 text-navy" /></span>
                   </span>
                   <p className="text-[18px] leading-snug text-charcoal/85">{a}<br />{b}</p>
@@ -136,16 +142,16 @@ export default function HomeHero() {
         <div className="wrap">
           <h2 id="quick-h" className="font-sans text-[22px] font-bold text-charcoal" style={{ fontFamily: 'var(--font-sans)' }}>Loans and Cards</h2>
           <ul className="mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] lg:grid lg:grid-cols-8 lg:gap-2 lg:overflow-visible">
-            {quick.map(({ to, l, I }) => (
+            {quick.map(({ to, l, I }, i) => { const [fg, bg] = QUICK_TONES[i % QUICK_TONES.length]; return (
               <li key={l} className="w-[108px] flex-none snap-start lg:w-auto">
                 <Link to={to} className="group flex flex-col items-center gap-3 rounded-2xl p-2 text-center">
-                  <span className="grid size-[72px] place-items-center rounded-full bg-white shadow-soft ring-1 ring-charcoal/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:ring-gold">
-                    <I className="size-7 text-navy" strokeWidth={1.6} />
+                  <span className="grid size-[72px] place-items-center rounded-full shadow-soft ring-1 ring-black/5 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lift" style={{ background: bg }}>
+                    <I className="size-7" style={{ color: fg }} strokeWidth={1.8} />
                   </span>
                   <span className="text-[14px] font-semibold leading-snug text-charcoal/85 group-hover:text-navy">{l}</span>
                 </Link>
               </li>
-            ))}
+            ); })}
           </ul>
         </div>
       </section>

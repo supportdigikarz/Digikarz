@@ -145,7 +145,7 @@ export function LoginPage() {
   const [mode, setMode] = useState<'login' | 'register'>('login'); const [m, setM] = useState(''); const [name, setName] = useState(''); const [busy, setBusy] = useState(false); const [res, setRes] = useState(''); const [err, setErr] = useState('');
   return (
     <section className="relative grid min-h-[78vh] place-items-center overflow-hidden px-4 pt-28 pb-14">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_50%_at_20%_30%,#EAF0F9,transparent_70%),radial-gradient(40%_40%_at_90%_80%,#F3EEE2,transparent_70%)]" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_50%_at_20%_30%,#E8F0FF,transparent_70%),radial-gradient(40%_40%_at_90%_80%,#FFF7E6,transparent_70%)]" aria-hidden />
       <GatewayLineArt className="pointer-events-none absolute bottom-0 left-1/2 w-[1000px] -translate-x-1/2 text-navy/[.06]" />
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass relative w-full max-w-md rounded-[32px] p-8 shadow-lift">
         <div className="grid grid-cols-2 rounded-full bg-ivory p-1" role="tablist">

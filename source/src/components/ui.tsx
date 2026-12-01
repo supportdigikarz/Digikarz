@@ -6,7 +6,7 @@ import { Link } from '../lib/router';
 type Variant = 'primary' | 'gold' | 'ghost' | 'light';
 const styles: Record<Variant, string> = {
   primary: 'bg-navy text-ivory hover:bg-[#081830] shadow-[0_10px_30px_-10px_rgba(11,31,63,.6)]',
-  gold: 'bg-gradient-to-br from-[#D9C08E] via-gold to-[#A88A50] text-charcoal shadow-[0_10px_30px_-12px_rgba(140,111,60,.7)]',
+  gold: 'bg-gradient-to-br from-[#D9C08E] via-gold to-[#D97706] text-charcoal shadow-[0_10px_30px_-12px_rgba(140,111,60,.7)]',
   ghost: 'bg-white/70 text-navy ring-1 ring-navy/15 hover:ring-navy/40 backdrop-blur',
   light: 'bg-ivory text-navy hover:bg-white',
 };
@@ -119,14 +119,14 @@ export function PlaceholderTag({ children = 'Placeholder', dark = false }: { chi
 }
 
 export function Notice({ children, tone = 'gold' }: { children: ReactNode; tone?: 'gold' | 'ice' | 'rose' }) {
-  const t = { gold: 'bg-sand ring-gold/30 text-[#5E4A26]', ice: 'bg-ice ring-sapphire/30 text-navy', rose: 'bg-blush ring-[#B4442E]/20 text-[#7A2E1E]' }[tone];
+  const t = { gold: 'bg-sand ring-gold/30 text-[#92400E]', ice: 'bg-ice ring-sapphire/30 text-navy', rose: 'bg-blush ring-[#B4442E]/20 text-[#7A2E1E]' }[tone];
   return <div role="note" className={`rounded-2xl px-4 py-3 text-[14px] leading-relaxed ring-1 ${t}`}>{children}</div>;
 }
 
 export function PageHero({ kicker, title, intro, children, art }: { kicker: string; title: string; intro: string; children?: ReactNode; art?: ReactNode }) {
   return (
     <section className="relative overflow-hidden pt-28 pb-10 md:pt-32 md:pb-14">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_85%_10%,#EAF0F9_0%,transparent_60%),radial-gradient(50%_50%_at_0%_100%,#F3EEE2_0%,transparent_70%)]" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_85%_10%,#E8F0FF_0%,transparent_60%),radial-gradient(50%_50%_at_0%_100%,#FFF7E6_0%,transparent_70%)]" aria-hidden />
       <div className="wrap relative grid items-center gap-8 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <Reveal y={10}><p className="mb-1.5 inline-flex items-center gap-3 text-sm font-semibold text-gold-dark"><span className="h-px w-8 bg-gold" />{kicker}</p></Reveal>

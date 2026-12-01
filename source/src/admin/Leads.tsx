@@ -83,12 +83,12 @@ export default function Leads({ query }: { query: URLSearchParams }) {
         {/* desktop table */}
         <table className="hidden w-full text-left text-[14px] md:table">
           <thead className="bg-ivory text-[12px] text-charcoal/55"><tr>
-            {can(me, 'assign') && <th className="w-10 py-3 pl-4"><input type="checkbox" className="size-4 accent-[#0B1F3F]" checked={allPicked} onChange={() => setPicked(allPicked ? [] : list.slice(0, limit).map((l) => l.id))} aria-label="Select all" /></th>}
+            {can(me, 'assign') && <th className="w-10 py-3 pl-4"><input type="checkbox" className="size-4 accent-[#1E40AF]" checked={allPicked} onChange={() => setPicked(allPicked ? [] : list.slice(0, limit).map((l) => l.id))} aria-label="Select all" /></th>}
             <th className="py-3 pl-4 font-semibold">Customer</th><th className="font-semibold">Product</th><th className="font-semibold">Amount</th><th className="font-semibold">Status</th><th className="font-semibold">Assigned</th><th className="pr-4 font-semibold">Received</th>
           </tr></thead>
           <tbody>{list.slice(0, limit).map((l) => (
             <tr key={l.id} className="cursor-pointer border-t border-charcoal/5 hover:bg-ivory/70" onClick={() => go(`admin/lead/${l.id}`)}>
-              {can(me, 'assign') && <td className="pl-4" onClick={(e) => e.stopPropagation()}><input type="checkbox" className="size-4 accent-[#0B1F3F]" checked={picked.includes(l.id)} onChange={() => setPicked((p) => (p.includes(l.id) ? p.filter((x) => x !== l.id) : [...p, l.id]))} aria-label={`Select ${l.name}`} /></td>}
+              {can(me, 'assign') && <td className="pl-4" onClick={(e) => e.stopPropagation()}><input type="checkbox" className="size-4 accent-[#1E40AF]" checked={picked.includes(l.id)} onChange={() => setPicked((p) => (p.includes(l.id) ? p.filter((x) => x !== l.id) : [...p, l.id]))} aria-label={`Select ${l.name}`} /></td>}
               <td className="py-3 pl-4"><b className="block">{l.name}</b><span className="text-[12px] text-charcoal/55">{l.ref} · {l.mobile}{l.city ? ' · ' + l.city : ''}</span></td>
               <td><ProductTag p={l.product} />{l.card_name && <span className="block max-w-[180px] truncate text-[12px] text-charcoal/55">{l.card_name}</span>}</td>
               <td>{short(l.amount)}</td>
@@ -100,7 +100,7 @@ export default function Leads({ query }: { query: URLSearchParams }) {
         {/* mobile list */}
         <ul className="divide-y divide-charcoal/5 md:hidden">{list.slice(0, limit).map((l) => (
           <li key={l.id} className="flex items-start gap-3 px-4 py-3">
-            {can(me, 'assign') && <input type="checkbox" className="mt-1.5 size-5 flex-none accent-[#0B1F3F]" checked={picked.includes(l.id)} onChange={() => setPicked((p) => (p.includes(l.id) ? p.filter((x) => x !== l.id) : [...p, l.id]))} aria-label={`Select ${l.name}`} />}
+            {can(me, 'assign') && <input type="checkbox" className="mt-1.5 size-5 flex-none accent-[#1E40AF]" checked={picked.includes(l.id)} onChange={() => setPicked((p) => (p.includes(l.id) ? p.filter((x) => x !== l.id) : [...p, l.id]))} aria-label={`Select ${l.name}`} />}
             <Link to={`admin/lead/${l.id}`} className="min-w-0 flex-1">
               <div className="flex items-start justify-between gap-2"><b className="truncate text-[15.5px]">{l.name}</b><span className="flex-none text-[12px] text-charcoal/50">{ago(l.created_at)}</span></div>
               <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1"><ProductTag p={l.product} />{l.amount ? <span className="text-[12.5px] font-semibold">{short(l.amount)}</span> : null}{l.city && <span className="text-[12.5px] text-charcoal/55">{l.city}</span>}</div>

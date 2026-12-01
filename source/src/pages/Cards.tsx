@@ -82,7 +82,7 @@ export function CardsPage() {
                 note={`Fee: ${feeText(c)}${c.waiver ? ` · Waiver: ${c.waiver}` : ''}`}
                 secondary={
                   <label className={`inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-white/70 px-4 text-[14px] font-semibold ring-1 ${compare.includes(c.id) ? 'bg-ice text-navy ring-sapphire' : 'ring-charcoal/15'}`}>
-                    <input type="checkbox" className="size-4 accent-[#0B1F3F]" checked={compare.includes(c.id)} onChange={() => toggle(c.id)} disabled={!compare.includes(c.id) && compare.length >= 3} />Compare
+                    <input type="checkbox" className="size-4 accent-[#1E40AF]" checked={compare.includes(c.id)} onChange={() => toggle(c.id)} disabled={!compare.includes(c.id) && compare.length >= 3} />Compare
                   </label>
                 } />
             ))}
@@ -144,7 +144,7 @@ export function CardDetail({ card }: { card: Card }) {
   return (
     <>
       <section className="relative overflow-hidden pt-28 pb-12">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_75%_30%,#EAF0F9,transparent_70%)]" aria-hidden />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_75%_30%,#E8F0FF,transparent_70%)]" aria-hidden />
         <div className="wrap relative">
           <Link to="credit-cards" className="inline-flex min-h-11 items-center gap-2 text-[14px] font-semibold text-navy"><ArrowLeft className="size-4" />All credit cards</Link>
           <div className="mt-6 grid items-center gap-10 lg:grid-cols-2">

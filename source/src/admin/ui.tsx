@@ -67,6 +67,6 @@ export function Modal({ open, onClose, title, children }: { open: boolean; onClo
   );
 }
 export const btn = 'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full px-4 text-[14px] font-semibold transition-colors disabled:opacity-50';
-export const btnPrimary = `${btn} bg-navy text-ivory hover:bg-[#13305E]`;
+export const btnPrimary = `${btn} bg-navy text-ivory hover:bg-[#1E3A8A]`;
 export const btnGhost = `${btn} bg-white text-navy ring-1 ring-charcoal/15 hover:ring-navy/40`;
 export const sel = 'field !min-h-11 !rounded-xl !py-2';

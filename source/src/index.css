@@ -2,26 +2,26 @@
 VOICE: private-bank calm — few hues, fine detail, lots of air.
 IDEA: an engraved banknote / private-bank lobby: ivory stone, navy lacquer, gold leaf.
 PICTURE: floating metal cards over glass and an arched colonnade, lit from top-left.
-COLOUR and TYPE: ivory ground, deep navy dominant, champagne gold accent; Manrope throughout.
+COLOUR and TYPE: white ground, bright blue dominant, multi-colour accents (amber, purple, pink, green, orange, cyan); Manrope throughout.
 LAYOUT: editorial bands to 1240px, full-bleed navy bands for rhythm.
 */
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #FAF9F6;
+  --color-ivory: #F5F8FF;
   --color-pearl: #FFFFFF;
-  --color-navy: #0B1F3F;
-  --color-sapphire: #2F64C4;
-  --color-gold: #C6A76D;
-  --color-gold-dark: #8C6F3C;
-  --color-charcoal: #111A2C;
-  --color-ice: #EAF0F9;
-  --color-blush: #F6ECE6;
-  --color-sky: #E8EFF6;
-  --color-sand: #F3EEE2;
+  --color-navy: #1E40AF;
+  --color-sapphire: #2563EB;
+  --color-gold: #FBBF24;
+  --color-gold-dark: #B45309;
+  --color-charcoal: #0F172A;
+  --color-ice: #E8F0FF;
+  --color-blush: #FCE7F3;
+  --color-sky: #E0F2FE;
+  --color-sand: #FFF7E6;
   --font-serif: "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
-  --shadow-soft: 0 1px 2px rgba(17,26,44,.04), 0 12px 40px -12px rgba(17,26,44,.14);
+  --shadow-soft: 0 1px 2px rgba(30,64,175,.05), 0 12px 40px -12px rgba(30,64,175,.18);
   --shadow-lift: 0 2px 4px rgba(17,26,44,.05), 0 30px 70px -20px rgba(11,31,63,.28);
 }
 
@@ -48,7 +48,7 @@ h1, h2, h3, .serif { font-family: var(--font-serif); letter-spacing: -0.025em; t
   border: 1px solid rgba(255,255,255,.7);
 }
 .gold-text {
-  background: linear-gradient(100deg, #8C6F3C, #C6A76D 40%, #E8D5A8 55%, #A88A50 80%);
+  background: linear-gradient(100deg, #2563EB, #7C3AED 40%, #DB2777 70%, #F59E0B);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .hairline { border-color: rgba(17,26,44,.08); }

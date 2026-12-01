@@ -2,17 +2,17 @@ import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } fro
 import { ISSUER, type Card } from '../data/content';
 
 const finishes: Record<Card['finish'], { bg: string; ink: string; line: string }> = {
-  navy: { bg: 'linear-gradient(135deg,#1E3D6E 0%,#0B1F3F 38%,#06142A 70%,#163261 100%)', ink: '#F1E3C2', line: 'rgba(198,167,109,.55)' },
+  navy: { bg: 'linear-gradient(135deg,#1D4ED8 0%,#1E40AF 38%,#172554 70%,#163261 100%)', ink: '#F1E3C2', line: 'rgba(198,167,109,.55)' },
   black: { bg: 'linear-gradient(135deg,#2A2F2D 0%,#121514 45%,#050606 75%,#242927 100%)', ink: '#E2CC98', line: 'rgba(198,167,109,.45)' },
-  gold: { bg: 'linear-gradient(135deg,#EEDDB4 0%,#C6A76D 35%,#9C7E45 65%,#E2C98F 100%)', ink: '#2B2213', line: 'rgba(43,34,19,.28)' },
-  pearl: { bg: 'linear-gradient(135deg,#FFFFFF 0%,#EEF2F7 40%,#DCE3EC 70%,#FAFAF7 100%)', ink: '#0B1F3F', line: 'rgba(11,31,63,.22)' },
+  gold: { bg: 'linear-gradient(135deg,#EEDDB4 0%,#FBBF24 35%,#9C7E45 65%,#E2C98F 100%)', ink: '#2B2213', line: 'rgba(43,34,19,.28)' },
+  pearl: { bg: 'linear-gradient(135deg,#FFFFFF 0%,#EEF2F7 40%,#DCE3EC 70%,#FAFAF7 100%)', ink: '#1E40AF', line: 'rgba(11,31,63,.22)' },
   rose: { bg: 'linear-gradient(135deg,#F4DCD2 0%,#D9AE9C 40%,#B88371 70%,#EBCBBE 100%)', ink: '#3D2219', line: 'rgba(61,34,25,.25)' },
   orange: { bg: 'linear-gradient(135deg,#FFB067 0%,#F27A1A 40%,#C9560A 75%,#FF9A3D 100%)', ink: '#FFFFFF', line: 'rgba(255,255,255,.35)' },
   purple: { bg: 'linear-gradient(135deg,#8B5CF6 0%,#5B2BB5 40%,#33156E 75%,#7C3AED 100%)', ink: '#FFFFFF', line: 'rgba(255,255,255,.3)' },
   metal: { bg: 'linear-gradient(135deg,#5A5F66 0%,#2B2E33 30%,#16181B 60%,#4A4E55 85%,#1C1E21 100%)', ink: '#E6E8EB', line: 'rgba(230,232,235,.25)' },
   teal: { bg: 'linear-gradient(135deg,#4FB3A0 0%,#2F7D6B 40%,#164D41 75%,#3E9A86 100%)', ink: '#FFFFFF', line: 'rgba(255,255,255,.3)' },
   silver: { bg: 'linear-gradient(135deg,#F4F6F8 0%,#C9CED6 35%,#9AA2AE 65%,#E3E7EC 100%)', ink: '#1F2A37', line: 'rgba(31,42,55,.22)' },
-  burgundy: { bg: 'linear-gradient(135deg,#8E2A43 0%,#5C1428 40%,#360A17 75%,#7A2038 100%)', ink: '#F3E3BC', line: 'rgba(243,227,188,.35)' },
+  burgundy: { bg: 'linear-gradient(135deg,#8E2A43 0%,#5C1428 40%,#360A17 75%,#7A2038 100%)', ink: '#FEF3C7', line: 'rgba(243,227,188,.35)' },
   sky: { bg: 'linear-gradient(135deg,#7FB2F0 0%,#3D7BD6 40%,#1E4F9E 75%,#5D97E6 100%)', ink: '#FFFFFF', line: 'rgba(255,255,255,.3)' },
 };
 
@@ -41,7 +41,7 @@ export function CardFace({ finish, label = ISSUER, sub = '', network = '', class
             <path d="M8.5 7.5a6 6 0 0 1 0 9M12 5a9.5 9.5 0 0 1 0 14M15.5 2.5a13 13 0 0 1 0 19" strokeLinecap="round" />
           </svg>
         </div>
-        <div className="h-[22%] w-[17%] rounded-[5px]" style={{ background: 'linear-gradient(135deg,#F5E3B5,#C6A76D 50%,#9C7E45)', boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.18)' }}>
+        <div className="h-[22%] w-[17%] rounded-[5px]" style={{ background: 'linear-gradient(135deg,#F5E3B5,#FBBF24 50%,#9C7E45)', boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.18)' }}>
           <div className="h-full w-full rounded-[5px] bg-[repeating-linear-gradient(90deg,transparent_0_28%,rgba(0,0,0,.18)_28%_30%)]" />
         </div>
         <div className="flex items-end justify-between gap-2">

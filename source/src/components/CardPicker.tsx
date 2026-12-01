@@ -19,9 +19,9 @@ const tastes: { id: string; label: string; I: typeof Fuel; fits: CardCategory[] 
 ];
 
 const scene: Record<CardCategory, string> = {
-  Cashback: 'bg-[radial-gradient(90%_80%_at_30%_20%,#2F64C4,#0B1F3F)]',
+  Cashback: 'bg-[radial-gradient(90%_80%_at_30%_20%,#2563EB,#1E40AF)]',
   Rewards: 'bg-[radial-gradient(90%_80%_at_30%_20%,#2F7D6B,#0E2F28)]',
-  Premium: 'bg-[radial-gradient(90%_80%_at_30%_20%,#C6A76D,#3B2E16)]',
+  Premium: 'bg-[radial-gradient(90%_80%_at_30%_20%,#FBBF24,#3B2E16)]',
   Travel: 'bg-[radial-gradient(90%_80%_at_30%_20%,#4C9BE0,#0B2A55)]',
   Fuel: 'bg-[radial-gradient(90%_80%_at_30%_20%,#F27A1A,#5A2406)]',
   'Co-branded': 'bg-[radial-gradient(90%_80%_at_30%_20%,#7C3AED,#1E1035)]',
@@ -47,12 +47,12 @@ function Profile({ card, flipped, fit }: { card: Card; flipped?: boolean; fit?: 
           </div>
         </div>
       ) : (
-        <div className="flex h-full flex-col bg-[linear-gradient(160deg,#0B1F3F,#163261)] p-6 text-white">
+        <div className="flex h-full flex-col bg-[linear-gradient(160deg,#1E40AF,#163261)] p-6 text-white">
           <p className="text-[13px] font-bold text-gold">{ISSUER} · {card.category}</p>
           <h3 className="mt-1 font-sans text-[24px] font-bold" style={{ fontFamily: 'var(--font-sans)' }}>{card.name}</h3>
-          <p className="mt-4 text-[13px] font-semibold text-[#E8D5A8]">Key benefits</p>
+          <p className="mt-4 text-[13px] font-semibold text-[#FDE68A]">Key benefits</p>
           <ul className="mt-2 grid gap-2">{card.benefitThemes.map((b) => <li key={b} className="flex items-center gap-2 text-[15px]"><span className="size-1.5 rounded-full bg-gold" />{b}</li>)}</ul>
-          <p className="mt-4 text-[13px] font-semibold text-[#E8D5A8]">Check before applying</p>
+          <p className="mt-4 text-[13px] font-semibold text-[#FDE68A]">Check before applying</p>
           <p className="mt-1 text-[14px] text-white/80">Joining and annual fee, interest on unpaid bills, and the bank’s MITC.</p>
           <p className="mt-auto text-[12px] text-white/55">Summary from HDFC Bank’s website. Approval at HDFC Bank’s sole discretion.</p>
         </div>
@@ -93,7 +93,7 @@ function TopCard({ card, fit, onDecide, flingRef }: { card: Card; fit: boolean; 
       <Profile card={card} flipped={flipped} fit={fit} />
       <motion.span style={{ opacity: skipOp }} className="pointer-events-none absolute right-6 top-8 rotate-12 rounded-xl border-4 border-[#E0563B] bg-white/85 px-3 py-1 text-[24px] font-black tracking-wide text-[#E0563B]">PASS</motion.span>
       <motion.span style={{ opacity: likeOp }} className="pointer-events-none absolute left-6 top-8 -rotate-12 rounded-xl border-4 border-[#2F7D6B] bg-white/85 px-3 py-1 text-[24px] font-black tracking-wide text-[#2F7D6B]">LOVE IT</motion.span>
-      <motion.span style={{ opacity: topOp }} className="pointer-events-none absolute inset-x-0 bottom-24 mx-auto w-fit rounded-xl border-4 border-[#C6A76D] bg-white/90 px-3 py-1 text-[24px] font-black tracking-wide text-gold-dark">TOP PICK</motion.span>
+      <motion.span style={{ opacity: topOp }} className="pointer-events-none absolute inset-x-0 bottom-24 mx-auto w-fit rounded-xl border-4 border-[#FBBF24] bg-white/90 px-3 py-1 text-[24px] font-black tracking-wide text-gold-dark">TOP PICK</motion.span>
       <span className="pointer-events-none absolute bottom-4 right-4 grid size-8 place-items-center rounded-full bg-white/90 text-navy shadow"><Info className="size-4" /></span>
     </motion.div>
   );
@@ -125,7 +125,7 @@ export default function CardPicker({ cards, onCompare }: { cards: Card[]; onComp
   useEffect(() => { if (match) { const t = setTimeout(() => setMatch(null), 2600); return () => clearTimeout(t); } }, [match]);
 
   return (
-    <section className="band bg-[linear-gradient(180deg,#F5F8FD,#FAF9F6)]" id="card-picker">
+    <section className="band bg-[linear-gradient(180deg,#F5F8FD,#F5F8FF)]" id="card-picker">
       <div className="wrap grid items-center gap-8 lg:grid-cols-[1fr_1.1fr]">
         <div>
           <SectionHead kicker="Card match" title="Swipe to find your perfect card." intro="Tell us how you spend, then swipe. Right to like, left to pass, up for a top pick." />
@@ -168,7 +168,7 @@ export default function CardPicker({ cards, onCompare }: { cards: Card[]; onComp
                     );
                   })}
                 </div>
-                <button onClick={() => setStage('deck')} className="mt-auto inline-flex min-h-12 items-center justify-center rounded-full bg-gradient-to-br from-[#E8D5A8] via-gold to-[#A88A50] text-[15px] font-bold text-navy">{likes.length ? 'Start swiping' : 'Skip and start swiping'}</button>
+                <button onClick={() => setStage('deck')} className="mt-auto inline-flex min-h-12 items-center justify-center rounded-full bg-gradient-to-br from-[#FDE68A] via-gold to-[#D97706] text-[15px] font-bold text-navy">{likes.length ? 'Start swiping' : 'Skip and start swiping'}</button>
               </motion.div>
             )}
 
@@ -195,9 +195,9 @@ export default function CardPicker({ cards, onCompare }: { cards: Card[]; onComp
             <AnimatePresence>
               {match && (
                 <motion.div key={match.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMatch(null)}
-                  className="absolute inset-0 z-30 flex flex-col items-center justify-center overflow-hidden rounded-[26px] bg-[#0B1F3F]/92 p-6 text-center text-white backdrop-blur-sm" role="status">
+                  className="absolute inset-0 z-30 flex flex-col items-center justify-center overflow-hidden rounded-[26px] bg-[#1E40AF]/92 p-6 text-center text-white backdrop-blur-sm" role="status">
                   {[...Array(14)].map((_, k) => (
-                    <motion.span key={k} className="absolute size-2 rounded-full" style={{ background: k % 2 ? '#C6A76D' : '#A9C3EA', left: '50%', top: '45%' }}
+                    <motion.span key={k} className="absolute size-2 rounded-full" style={{ background: k % 2 ? '#FBBF24' : '#A9C3EA', left: '50%', top: '45%' }}
                       initial={{ x: 0, y: 0, opacity: 1 }} animate={{ x: Math.cos(k / 14 * 6.28) * 150, y: Math.sin(k / 14 * 6.28) * 150, opacity: 0 }} transition={{ duration: 1.1, ease: 'easeOut' }} />
                   ))}
                   <motion.p initial={{ scale: .6, rotate: -6 }} animate={{ scale: 1, rotate: -4 }} transition={{ type: 'spring', stiffness: 300, damping: 14 }}

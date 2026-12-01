@@ -22,7 +22,7 @@ export function Hero() {
   const reduce = useReducedMotion();
   return (
     <section className="relative overflow-hidden pt-28 pb-8 md:pt-32 lg:pb-12">
-      <div className="animated-gradient pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,#FAF9F6_0%,#EAF0F9_35%,#FAF9F6_55%,#F3EEE2_80%,#FAF9F6_100%)]" aria-hidden />
+      <div className="animated-gradient pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,#F5F8FF_0%,#E8F0FF_35%,#F5F8FF_55%,#FFF7E6_80%,#F5F8FF_100%)]" aria-hidden />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ivory" aria-hidden />
       <div className="wrap relative grid items-center gap-6 lg:grid-cols-[1.05fr_1fr]">
         <div>
@@ -142,12 +142,12 @@ export function HowItWorks() {
         <SectionHead dark kicker="How DigiKarz works" title="Get started in 4 simple steps." />
         <div className="relative">
           <div className="absolute left-[12%] right-[12%] top-[44px] hidden h-[2px] bg-white/10 lg:block" aria-hidden>
-            <div className="hw-line h-full origin-left bg-gradient-to-r from-sapphire via-gold to-[#E8D5A8]" />
+            <div className="hw-line h-full origin-left bg-gradient-to-r from-sapphire via-gold to-[#FDE68A]" />
           </div>
           <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map(({ n, t, d, I }) => (
               <li key={n} className="hw-step relative text-center">
-                <div className="relative mx-auto grid size-[88px] place-items-center rounded-[28px] bg-gradient-to-br from-[#24497F] to-[#06142A] shadow-[0_20px_40px_-15px_rgba(0,0,0,.5),inset_0_1px_0_rgba(255,255,255,.25)] ring-1 ring-gold/40">
+                <div className="relative mx-auto grid size-[88px] place-items-center rounded-[28px] bg-gradient-to-br from-[#2563EB] to-[#172554] shadow-[0_20px_40px_-15px_rgba(0,0,0,.5),inset_0_1px_0_rgba(255,255,255,.25)] ring-1 ring-gold/40">
                   <div className="absolute inset-2 rounded-[22px] bg-gradient-to-br from-white/15 to-transparent" />
                   <I className="relative size-8 text-gold" strokeWidth={1.5} aria-hidden />
                 </div>
@@ -211,7 +211,7 @@ export function CardShowcase() {
   const short = (n: string) => n.replace(/ HDFC Bank| Credit Card/g, '');
   const nav = (d: number) => { setFlip(false); setI((i + d + pop.length) % pop.length); };
   return (
-    <section className="band relative overflow-hidden bg-[linear-gradient(180deg,#FAF9F6,#F3EEE2)]" id="cards" onKeyDown={(e) => { if (e.key === 'ArrowRight') nav(1); if (e.key === 'ArrowLeft') nav(-1); }}>
+    <section className="band relative overflow-hidden bg-[linear-gradient(180deg,#F5F8FF,#FFF7E6)]" id="cards" onKeyDown={(e) => { if (e.key === 'ArrowRight') nav(1); if (e.key === 'ArrowLeft') nav(-1); }}>
       <div className="wrap grid gap-6 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-0">
         <div className="lg:col-start-1 lg:row-start-1">
           <SectionHead kicker="HDFC Bank credit cards" title="Find the right credit card for you." intro="Popular HDFC Bank cards for cashback, rewards, travel, fuel and shopping. Compare them side by side." />
@@ -265,9 +265,9 @@ export function LifestyleBanner() {
   const mid = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [40, -40]);
   const near = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [80, -60]);
   return (
-    <section ref={ref} className="relative overflow-hidden bg-[linear-gradient(180deg,#173461_0%,#0B1F3F_45%,#06142A_100%)]" aria-label="Money That Moves You Forward">
+    <section ref={ref} className="relative overflow-hidden bg-[linear-gradient(180deg,#173461_0%,#1E40AF_45%,#172554_100%)]" aria-label="Money That Moves You Forward">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(40%_50%_at_70%_30%,rgba(232,213,168,.35),transparent_70%)]" aria-hidden />
-      <div className="pointer-events-none absolute right-[6%] top-[8%] size-28 md:right-[18%] md:top-[14%] md:size-40 rounded-full bg-[radial-gradient(circle,#F3E3BC,#C6A76D_60%,transparent_70%)] opacity-70 blur-[2px]" aria-hidden />
+      <div className="pointer-events-none absolute right-[6%] top-[8%] size-28 md:right-[18%] md:top-[14%] md:size-40 rounded-full bg-[radial-gradient(circle,#FEF3C7,#FBBF24_60%,transparent_70%)] opacity-70 blur-[2px]" aria-hidden />
       <motion.div style={{ y: far }} className="absolute inset-x-0 bottom-0 h-[70%]"><SkylineLayer layer="far" /></motion.div>
       <motion.div style={{ y: mid }} className="absolute inset-x-0 bottom-0 h-[62%]"><SkylineLayer layer="mid" /></motion.div>
       <motion.div style={{ y: near }} className="absolute inset-x-0 -bottom-6 h-[55%]"><SkylineLayer layer="near" /></motion.div>
