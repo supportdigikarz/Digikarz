@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { LayoutDashboard, ListChecks, Package, Users, Settings as Cog, LogOut, Globe, RefreshCw, Loader2, KeyRound, Handshake, IndianRupee, ScrollText, BarChart3, CalendarCheck } from 'lucide-react';
+import { LayoutDashboard, ListChecks, Package, Users, Settings as Cog, LogOut, Globe, RefreshCw, Loader2, KeyRound, Handshake, IndianRupee, ScrollText, BarChart3, CalendarCheck, MessagesSquare } from 'lucide-react';
 import { getSession, listLeads, listMembers, signOut, can, LIVE, ROLES, RECOVERY, type Lead, type Member } from '../lib/store';
 import { Link } from '../lib/router';
 import { LogoMark } from '../components/Nav';
@@ -17,6 +17,7 @@ import Payouts from './Payouts';
 import Audit from './Audit';
 import Reports from './Reports';
 import TasksPage from './Tasks';
+import Messages, { NotificationBell } from './Alerts';
 import { listTasks, getSla, remind, whenOf, type Task } from '../lib/tasks';
 import PartnerApp from './PartnerApp';
 import { seedDsa } from '../lib/dsa';
@@ -70,6 +71,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
     { to: 'admin', id: 'dashboard', label: 'Dashboard', I: LayoutDashboard, show: true },
     { to: 'admin/leads', id: 'leads', label: 'Leads', I: ListChecks, show: true },
     { to: 'admin/tasks', id: 'tasks', label: 'Tasks', I: CalendarCheck, show: true },
+    { to: 'admin/messages', id: 'messages', label: 'Messages', I: MessagesSquare, show: true },
     { to: 'admin/reports', id: 'reports', label: 'Reports', I: BarChart3, show: can(me, 'payouts') },
     { to: 'admin/partners', id: 'partners', label: 'Partners', I: Handshake, show: can(me, 'partners') },
     { to: 'admin/payouts', id: 'payouts', label: 'Payouts', I: IndianRupee, show: can(me, 'payouts') },
@@ -93,6 +95,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
   else if (page === 'audit' && can(me, 'audit')) body = <Audit />;
   else if (page === 'reports' && can(me, 'payouts')) body = <Reports />;
   else if (page === 'tasks') body = <TasksPage view={parts[2]} />;
+  else if (page === 'messages') body = <Messages />;
   else body = <Dashboard />;
 
   return (
@@ -100,7 +103,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
       <div style={zoomed} className="admin-theme min-h-[var(--admin-vh)] bg-[#EEF4FA] font-sans text-charcoal lg:pl-[248px]">
         {/* desktop sidebar */}
         <aside className="fixed inset-y-0 left-0 hidden w-[248px] flex-col border-r border-[#D6E4F2] bg-white p-4 text-charcoal lg:flex">
-          <div className="flex items-center gap-2.5 px-2 py-2"><LogoMark size={36} /><div><p className="text-[18px] font-bold leading-none">Digi<span className="text-navy">Karz</span></p><p className="mt-1 text-[11.5px] text-charcoal/55">Admin panel</p></div></div>
+          <div className="flex items-center gap-2.5 px-2 py-2"><LogoMark size={36} /><div><p className="text-[18px] font-bold leading-none">Digi<span className="text-navy">Karz</span></p><p className="mt-1 text-[11.5px] text-charcoal/55">Admin panel</p></div><div className="ml-auto"><NotificationBell dark /></div></div>
           <nav className="mt-6 grid gap-1" aria-label="Admin">
             {nav.map(({ to, id, label, I }) => (
               <Link key={id} to={to} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-[14.5px] font-semibold transition-colors ${active(id) ? 'bg-navy text-white shadow-soft' : 'text-charcoal/70 hover:bg-ice hover:text-navy'}`}>
@@ -122,7 +125,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
           <div className="flex items-center gap-2"><LogoMark size={32} /><p className="text-[16px] font-bold">Digi<span className="text-gold-dark">Karz</span> <span className="text-[12px] font-semibold text-charcoal/50">Admin</span></p></div>
           <div className="flex items-center gap-1">
             {!LIVE && <span className="rounded-full bg-sand px-2 py-0.5 text-[11px] font-bold text-gold-dark">DEMO</span>}
-            <button onClick={reload} className="grid size-10 place-items-center rounded-full hover:bg-white" aria-label="Refresh">{loading ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}</button>
+            <NotificationBell /><button onClick={reload} className="grid size-10 place-items-center rounded-full hover:bg-white" aria-label="Refresh">{loading ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}</button>
           </div>
         </header>
 

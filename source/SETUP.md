@@ -155,3 +155,14 @@ Already applied to the live database (`supabase/phase4_tasks.sql`).
 - **On a lead**: a Tasks box to add and tick off tasks for that customer (also logged in the lead history).
 - **Reminders**: a red count on the Tasks menu for your overdue tasks, a dashboard banner, and optional desktop pop-ups ("Turn on reminders") while the admin panel is open.
 - **Response time target** (Settings, admins): e.g. 60 minutes. New leads not worked on in that time show "Waiting …" in red on the leads list and a banner on the dashboard.
+
+---
+
+## Phase 5: alerts
+
+Already applied to the live database (`supabase/phase5_alerts.sql`).
+- **Bell (top of the menu)**: team notifications. A new lead notifies its assignee (or all admins and managers if nobody is assigned); being assigned a lead and a document arriving from a customer or partner also notify. Click one to open the lead.
+- **Messages** (menu): when a lead's status changes, an update for the customer is prepared automatically, but only if the customer agreed to receive updates. Tap **Send on WhatsApp** to open WhatsApp with the text ready; it's then marked sent (and logged on the lead). Skip any you don't want. Unsent updates are skipped after 7 days.
+- **Settings → Customer updates** (admins): choose which stages send an update (Rejected is off by default).
+- **Automatic email (optional)**: create a free account at resend.com, verify your domain, add the API key in Supabase → Edge Functions → Secrets as `RESEND_API_KEY`, then enter the sender (e.g. `DigiKarz <updates@yourdomain.in>`) in Settings. The `send-messages` function runs every 10 minutes and emails customers who gave an email address.
+- **Automatic SMS / WhatsApp API**: needs DLT-approved templates (SMS) or Meta-approved templates (WhatsApp Business API) from a provider such as MSG91 or Gupshup. Once you have them, they can be plugged into `send-messages`.

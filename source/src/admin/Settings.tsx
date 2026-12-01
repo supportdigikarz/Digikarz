@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { setSla } from '../lib/tasks';
+import { CustomerAlertsPanel } from './Alerts';
 import { Database, Download, RotateCcw, LogOut, Globe, Search, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { LIVE, ROLES, STATUSES, PW_MIN, can, resetDemo, toCSV, download, updatePassword } from '../lib/store';
 import { useAdmin, Panel, btnGhost, btnPrimary, today } from './ui';
@@ -25,6 +26,7 @@ export default function Settings({ onOut }: { onOut: () => void }) {
         </Panel>
       </div>
       {me.role === 'admin' && <SlaPanel />}
+      {me.role === 'admin' && <CustomerAlertsPanel />}
       <Panel title="Data">
         <div className="flex flex-wrap gap-2">
           {can(me, 'export') && <button className={btnPrimary} onClick={() => { download(`digikarz-all-leads-${today()}.csv`, toCSV(leads, team)); toast(`Exported ${leads.length} leads`); }}><Download className="size-4" />Export all leads (Excel / CSV)</button>}
