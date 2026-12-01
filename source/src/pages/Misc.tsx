@@ -8,6 +8,7 @@ import EligibilityChecker from '../components/EligibilityChecker';
 import { Faq, Knowledge } from '../components/sections';
 import { articles } from '../data/content';
 import * as api from '../lib/api';
+import { GrievanceForm, GrievanceTracker, DataRightsForm } from '../components/ComplianceForms';
 import { trackLead, submitLead, PIPELINE, PRODUCTS, statusOf, statusLabel, type Tracked, type Product } from '../lib/store';
 import { Link } from '../lib/router';
 
@@ -182,6 +183,7 @@ export function PrivacyPage() {
       <section><h2>Your permission and rights</h2><p className="mt-3">We use your data only with your permission and only for the reason we tell you. You can ask to see, correct or delete it, or take back your permission, as allowed under the Digital Personal Data Protection Act, 2023 and RBI rules.</p></section>
       <section><h2>Security and storage</h2><p className="mt-3">Your data is protected and kept on servers in India, as RBI rules require. We never look at your phone’s contacts, photos or call logs.</p></section>
       <section><h2>Contact</h2><p className="mt-3">Data Protection Officer: name and email to be added.</p></section>
+      <section id="data-rights" className="not-prose"><DataRightsForm /></section>
     </LegalShell>
   );
 }
@@ -201,6 +203,7 @@ export function TermsPage() {
 export function GrievancePage() {
   return (
     <LegalShell kicker="Grievance redressal" title="Have a complaint? Here’s what to do.">
+      <section className="not-prose grid gap-4"><GrievanceForm /><GrievanceTracker /></section>
       <section><h2>Step 1 — Customer support</h2><p className="mt-3">Write to our support team with your application number. Contact details to be added.</p></section>
       <section><h2>Step 2 — Our complaints officer</h2><dl className="mt-3 grid gap-2">{['Name', 'Email', 'Phone', 'Address'].map((k) => <div key={k} className="flex flex-wrap justify-between gap-2 border-b hairline pb-2"><dt className="font-semibold">{k}</dt><dd className="text-charcoal/50">To be added</dd></div>)}</dl></section>
       <section><h2>Step 3 — Lending partner</h2><p className="mt-3">You can also complain to the lender directly. Their contact is in your Key Fact Statement.</p></section>

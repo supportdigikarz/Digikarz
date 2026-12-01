@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { LayoutDashboard, ListChecks, Package, Users, Settings as Cog, LogOut, Globe, RefreshCw, Loader2, KeyRound, Handshake, IndianRupee, ScrollText, BarChart3, CalendarCheck, MessagesSquare } from 'lucide-react';
+import { LayoutDashboard, ListChecks, Package, Users, Settings as Cog, LogOut, Globe, RefreshCw, Loader2, KeyRound, Handshake, IndianRupee, ScrollText, BarChart3, CalendarCheck, MessagesSquare, ShieldCheck } from 'lucide-react';
 import { getSession, listLeads, listMembers, signOut, can, LIVE, ROLES, RECOVERY, type Lead, type Member } from '../lib/store';
 import { Link } from '../lib/router';
 import { LogoMark } from '../components/Nav';
@@ -18,6 +18,7 @@ import Audit from './Audit';
 import Reports from './Reports';
 import TasksPage from './Tasks';
 import Messages, { NotificationBell } from './Alerts';
+import Compliance from './Compliance';
 import { listTasks, getSla, remind, whenOf, type Task } from '../lib/tasks';
 import PartnerApp from './PartnerApp';
 import { seedDsa } from '../lib/dsa';
@@ -77,6 +78,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
     { to: 'admin/payouts', id: 'payouts', label: 'Payouts', I: IndianRupee, show: can(me, 'payouts') },
     { to: 'admin/products', id: 'products', label: 'Products', I: Package, show: can(me, 'products') },
     { to: 'admin/team', id: 'team', label: 'Team', I: Users, show: can(me, 'team') },
+    { to: 'admin/compliance', id: 'compliance', label: 'Compliance', I: ShieldCheck, show: can(me, 'payouts') },
     { to: 'admin/audit', id: 'audit', label: 'Audit log', I: ScrollText, show: can(me, 'audit') },
     { to: 'admin/settings', id: 'settings', label: 'Settings', I: Cog, show: true },
   ].filter((n) => n.show);
@@ -96,6 +98,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
   else if (page === 'reports' && can(me, 'payouts')) body = <Reports />;
   else if (page === 'tasks') body = <TasksPage view={parts[2]} />;
   else if (page === 'messages') body = <Messages />;
+  else if (page === 'compliance' && can(me, 'payouts')) body = <Compliance tab={parts[2]} />;
   else body = <Dashboard />;
 
   return (

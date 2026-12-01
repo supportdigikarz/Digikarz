@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import DocsPanel from './Documents';
 import { LeadTasks } from './Tasks';
+import { LeadPrivacy } from './Compliance';
 import { listLenders, listPartners, listCommissions, LENDER_STATUS, PAY_STATUS, type Lender, type Partner, type Commission } from '../lib/dsa';
 import { ArrowLeft, Phone, MessageCircle, Mail, Copy, Trash2, Send, Loader2, Pencil } from 'lucide-react';
 import { Link, useRouter } from '../lib/router';
@@ -136,6 +137,8 @@ export default function LeadDetail({ id }: { id: string }) {
       <LeadTasks lead={lead} />
 
       <DocsPanel lead={lead} />
+
+      <LeadPrivacy lead={lead} />
 
       <Panel title="Notes and history">
         <form className="flex gap-2" onSubmit={async (e) => { e.preventDefault(); if (!note.trim()) return; setBusy(true); await addActivity(lead.id, 'note', note.trim(), actor); setNote(''); await loadActs(); setBusy(false); }}>

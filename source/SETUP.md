@@ -166,3 +166,14 @@ Already applied to the live database (`supabase/phase5_alerts.sql`).
 - **Settings → Customer updates** (admins): choose which stages send an update (Rejected is off by default).
 - **Automatic email (optional)**: create a free account at resend.com, verify your domain, add the API key in Supabase → Edge Functions → Secrets as `RESEND_API_KEY`, then enter the sender (e.g. `DigiKarz <updates@yourdomain.in>`) in Settings. The `send-messages` function runs every 10 minutes and emails customers who gave an email address.
 - **Automatic SMS / WhatsApp API**: needs DLT-approved templates (SMS) or Meta-approved templates (WhatsApp Business API) from a provider such as MSG91 or Gupshup. Once you have them, they can be plugged into `send-messages`.
+
+---
+
+## Phase 6: compliance
+
+Already applied to the live database (`supabase/phase6_compliance.sql`).
+- **Consent records**: every lead stores what the customer agreed to (be contacted, share details with lenders, receive updates), when and how (website, partner or team). On a lead → **Privacy & consent**, record "Customer asked to stop updates" (pending messages are cancelled). Admin panel → Compliance → **Consent lookup** finds the history by mobile.
+- **Complaints**: the website's Grievance Redressal page has a complaint form (ticket `GR…`) and a tracker. Admins and managers handle them in Compliance → **Complaints** with a 30-day clock; the resolution text is shown to the customer.
+- **Data requests (DPDP Act)**: the Privacy Policy page has a "Your data rights" form (copy, correction, deletion, withdraw consent; ticket `DR…`). Admins handle them in Compliance → **Data requests**. Always confirm identity by calling the mobile on record first.
+- **Erase personal data** (admins, on a lead): deletes the customer's documents, wipes name, mobile, email, address, income, notes, call logs and messages, and masks them in the audit log. Reference, product, status, lender and amounts stay for accounts.
+- Before launch: fill in the grievance officer and Data Protection Officer details on those pages, and have a lawyer review them.
