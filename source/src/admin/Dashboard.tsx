@@ -1,11 +1,14 @@
 import { useMemo } from 'react';
-import { CalendarClock, Inbox, TrendingUp, IndianRupee, UserX, ArrowRight } from 'lucide-react';
+import { CalendarClock, Inbox, TrendingUp, IndianRupee, UserX, ArrowRight, AlarmClock, CalendarCheck } from 'lucide-react';
 import { Link } from '../lib/router';
 import { PRODUCTS, PRODUCT_TONE, STATUSES, statusOf, can, type Product } from '../lib/store';
+import { slaLate, whenOf } from '../lib/tasks';
 import { useAdmin, Panel, StatusBadge, ProductTag, short, ago, isDue, today } from './ui';
 
 export default function Dashboard() {
-  const { me, leads, team } = useAdmin();
+  const { me, leads, team, sla, tasks } = useAdmin();
+  const late = leads.filter((l) => slaLate(l, sla) && (can(me, 'all_leads') || l.assigned_to === me.id));
+  const myDue = tasks.filter((t) => t.assigned_to === me.id && (whenOf(t) === 'overdue' || whenOf(t) === 'today'));
   const s = useMemo(() => {
     const t = today(); const month = t.slice(0, 7);
     const local = (iso: string) => { const d = new Date(iso); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString(); };
@@ -41,6 +44,16 @@ export default function Dashboard() {
         ))}
       </div>
 
+      {late.length > 0 && (
+        <Link to="admin/leads?status=new" className="flex items-center gap-3 rounded-2xl bg-[#FBE6E3] px-4 py-3 text-[14px] font-semibold text-[#A2381F] ring-1 ring-[#F2B8AE]">
+          <AlarmClock className="size-5" />{late.length} new {late.length === 1 ? 'lead is' : 'leads are'} waiting longer than {sla} minutes for a first call<ArrowRight className="ml-auto size-4" />
+        </Link>
+      )}
+      {myDue.length > 0 && (
+        <Link to="admin/tasks" className="flex items-center gap-3 rounded-2xl bg-ice px-4 py-3 text-[14px] font-semibold text-navy ring-1 ring-sapphire/20">
+          <CalendarCheck className="size-5" />You have {myDue.length} task{myDue.length === 1 ? '' : 's'} due today or overdue<ArrowRight className="ml-auto size-4" />
+        </Link>
+      )}
       {can(me, 'assign') && s.unassigned > 0 && (
         <Link to="admin/leads?assigned=none" className="flex items-center gap-3 rounded-2xl bg-[#FFF1DC] px-4 py-3 text-[14px] font-semibold text-[#8A4E12] ring-1 ring-[#F0C987]">
           <UserX className="size-5" />{s.unassigned} open {s.unassigned === 1 ? 'lead has' : 'leads have'} no one assigned<ArrowRight className="ml-auto size-4" />

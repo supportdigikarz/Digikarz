@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import DocsPanel from './Documents';
+import { LeadTasks } from './Tasks';
 import { listLenders, listPartners, listCommissions, LENDER_STATUS, PAY_STATUS, type Lender, type Partner, type Commission } from '../lib/dsa';
 import { ArrowLeft, Phone, MessageCircle, Mail, Copy, Trash2, Send, Loader2, Pencil } from 'lucide-react';
 import { Link, useRouter } from '../lib/router';
@@ -131,6 +132,8 @@ export default function LeadDetail({ id }: { id: string }) {
           {others.length > 0 && <div className="mt-3 rounded-xl bg-[#FFF1DC] p-3 text-[13px] text-[#8A4E12]"><b>Same mobile, {others.length} other {others.length === 1 ? 'lead' : 'leads'}:</b> {others.map((o) => <Link key={o.id} to={`admin/lead/${o.id}`} className="ml-1 underline">{o.ref} ({PRODUCTS[o.product]})</Link>)}</div>}
         </Panel>
       </div>
+
+      <LeadTasks lead={lead} />
 
       <DocsPanel lead={lead} />
 

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { LayoutDashboard, ListChecks, Package, Users, Settings as Cog, LogOut, Globe, RefreshCw, Loader2, KeyRound, Handshake, IndianRupee, ScrollText, BarChart3 } from 'lucide-react';
+import { LayoutDashboard, ListChecks, Package, Users, Settings as Cog, LogOut, Globe, RefreshCw, Loader2, KeyRound, Handshake, IndianRupee, ScrollText, BarChart3, CalendarCheck } from 'lucide-react';
 import { getSession, listLeads, listMembers, signOut, can, LIVE, ROLES, RECOVERY, type Lead, type Member } from '../lib/store';
 import { Link } from '../lib/router';
 import { LogoMark } from '../components/Nav';
@@ -16,6 +16,8 @@ import Partners from './Partners';
 import Payouts from './Payouts';
 import Audit from './Audit';
 import Reports from './Reports';
+import TasksPage from './Tasks';
+import { listTasks, getSla, remind, whenOf, type Task } from '../lib/tasks';
 import PartnerApp from './PartnerApp';
 import { seedDsa } from '../lib/dsa';
 
@@ -49,6 +51,11 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
   const [loading, setLoading] = useState(true);
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [sla, setSlaLocal] = useState(60);
+  const reloadTasks = useCallback(async () => { try { const t = await listTasks(); setTasks(t); remind(t, me.id); } catch { /* tasks table missing: ignore */ } }, [me]);
+  useEffect(() => { getSla().then(setSlaLocal).catch(() => {}); }, []);
+  useEffect(() => { reloadTasks(); const t = setInterval(reloadTasks, 60000); return () => clearInterval(t); }, [reloadTasks]);
   const reload = useCallback(async () => {
     setLoading(true);
     try { seedDsa(); const [l, t] = await Promise.all([listLeads(me), listMembers()]); setLeads(l); setTeam(t); setErr(''); }
@@ -62,6 +69,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
   const nav = [
     { to: 'admin', id: 'dashboard', label: 'Dashboard', I: LayoutDashboard, show: true },
     { to: 'admin/leads', id: 'leads', label: 'Leads', I: ListChecks, show: true },
+    { to: 'admin/tasks', id: 'tasks', label: 'Tasks', I: CalendarCheck, show: true },
     { to: 'admin/reports', id: 'reports', label: 'Reports', I: BarChart3, show: can(me, 'payouts') },
     { to: 'admin/partners', id: 'partners', label: 'Partners', I: Handshake, show: can(me, 'partners') },
     { to: 'admin/payouts', id: 'payouts', label: 'Payouts', I: IndianRupee, show: can(me, 'payouts') },
@@ -72,6 +80,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
   ].filter((n) => n.show);
   const active = (id: string) => page === id || (id === 'leads' && page === 'lead');
   const newCount = leads.filter((l) => l.status === 'new').length;
+  const overdueTasks = tasks.filter((t) => t.assigned_to === me.id && whenOf(t) === 'overdue').length;
 
   let body;
   if (page === 'leads') body = <Leads key={qs} query={new URLSearchParams(qs)} />;
@@ -83,10 +92,11 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
   else if (page === 'payouts' && can(me, 'payouts')) body = <Payouts tab={parts[2]} />;
   else if (page === 'audit' && can(me, 'audit')) body = <Audit />;
   else if (page === 'reports' && can(me, 'payouts')) body = <Reports />;
+  else if (page === 'tasks') body = <TasksPage view={parts[2]} />;
   else body = <Dashboard />;
 
   return (
-    <Ctx.Provider value={{ me, leads, team: team.filter((t) => t.role !== 'partner'), members: team, loading, reload, toast }}>
+    <Ctx.Provider value={{ me, leads, team: team.filter((t) => t.role !== 'partner'), members: team, loading, reload, toast, tasks, reloadTasks, sla, setSlaLocal }}>
       <div style={zoomed} className="admin-theme min-h-[var(--admin-vh)] bg-[#EEF4FA] font-sans text-charcoal lg:pl-[248px]">
         {/* desktop sidebar */}
         <aside className="fixed inset-y-0 left-0 hidden w-[248px] flex-col border-r border-[#D6E4F2] bg-white p-4 text-charcoal lg:flex">
@@ -94,7 +104,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
           <nav className="mt-6 grid gap-1" aria-label="Admin">
             {nav.map(({ to, id, label, I }) => (
               <Link key={id} to={to} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-[14.5px] font-semibold transition-colors ${active(id) ? 'bg-navy text-white shadow-soft' : 'text-charcoal/70 hover:bg-ice hover:text-navy'}`}>
-                <I className="size-[18px]" />{label}{id === 'leads' && newCount > 0 && <span className="ml-auto rounded-full bg-[#FFE7A3] px-2 text-[12px] font-bold text-[#7A5200]">{newCount}</span>}
+                <I className="size-[18px]" />{label}{id === 'leads' && newCount > 0 && <span className="ml-auto rounded-full bg-[#FFE7A3] px-2 text-[12px] font-bold text-[#7A5200]">{newCount}</span>}{id === 'tasks' && overdueTasks > 0 && <span className="ml-auto rounded-full bg-[#C0392B] px-2 text-[12px] font-bold text-white" title="Overdue tasks">{overdueTasks}</span>}
               </Link>
             ))}
           </nav>
@@ -127,7 +137,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
           {nav.map(({ to, id, label, I }) => (
             <Link key={id} to={to} className={`relative flex min-h-[58px] min-w-[76px] flex-1 flex-col items-center justify-center gap-0.5 whitespace-nowrap text-[11px] font-semibold ${active(id) ? 'text-navy' : 'text-charcoal/50'}`}>
               <I className="size-5" />{label}
-              {id === 'leads' && newCount > 0 && <span className="absolute right-[22%] top-1.5 min-w-4 rounded-full bg-[#C0392B] px-1 text-center text-[10px] font-bold text-white">{newCount}</span>}
+              {id === 'leads' && newCount > 0 && <span className="absolute right-[22%] top-1.5 min-w-4 rounded-full bg-[#C0392B] px-1 text-center text-[10px] font-bold text-white">{newCount}</span>}{id === 'tasks' && overdueTasks > 0 && <span className="absolute right-[22%] top-1.5 min-w-4 rounded-full bg-[#C0392B] px-1 text-center text-[10px] font-bold text-white">{overdueTasks}</span>}
               {active(id) && <span className="absolute top-0 h-0.5 w-8 rounded bg-gold" />}
             </Link>
           ))}

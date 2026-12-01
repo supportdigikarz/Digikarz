@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { setSla } from '../lib/tasks';
 import { Database, Download, RotateCcw, LogOut, Globe, Search, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { LIVE, ROLES, STATUSES, PW_MIN, can, resetDemo, toCSV, download, updatePassword } from '../lib/store';
 import { useAdmin, Panel, btnGhost, btnPrimary, today } from './ui';
@@ -23,6 +24,7 @@ export default function Settings({ onOut }: { onOut: () => void }) {
             <p className="text-[14px] leading-relaxed text-charcoal/75">{LIVE ? <><b>Live.</b> Connected to Supabase. Leads from the website are saved securely, and each team member sees only what their role allows.</> : <><b>Demo mode.</b> No database is connected, so sample leads live only in this browser. Follow SETUP.md (in the project zip) to connect Supabase. After that, real leads from your website appear here.</>}</p></div>
         </Panel>
       </div>
+      {me.role === 'admin' && <SlaPanel />}
       <Panel title="Data">
         <div className="flex flex-wrap gap-2">
           {can(me, 'export') && <button className={btnPrimary} onClick={() => { download(`digikarz-all-leads-${today()}.csv`, toCSV(leads, team)); toast(`Exported ${leads.length} leads`); }}><Download className="size-4" />Export all leads (Excel / CSV)</button>}
@@ -65,5 +67,25 @@ export function NewPasswordForm({ submitLabel, onSaved }: { submitLabel: string;
       {err && <p className="err" role="alert">{err}</p>}
       <button className={btnPrimary} disabled={busy}>{busy ? <Loader2 className="size-4 animate-spin" /> : submitLabel}</button>
     </form>
+  );
+}
+
+/** Admins set how fast a new lead must get its first call; late leads are flagged on the dashboard and leads list. */
+function SlaPanel() {
+  const { sla, setSlaLocal, toast } = useAdmin();
+  const [v, setV] = useState(String(sla)); const [busy, setBusy] = useState(false); const [err, setErr] = useState('');
+  return (
+    <Panel title="Response time target">
+      <p className="text-[13.5px] text-charcoal/65">New leads still not worked on after this time are flagged in red on the dashboard and the leads list, so nobody waits too long for a call.</p>
+      <div className="mt-3 flex flex-wrap items-end gap-2">
+        <div><label className="label" htmlFor="sla-m">Call new leads within (minutes)</label><input id="sla-m" className="field !min-h-11 !w-40 !rounded-xl !py-2" inputMode="numeric" value={v} onChange={(e) => setV(e.target.value.replace(/\D/g, '').slice(0, 4))} /></div>
+        <div className="flex flex-wrap gap-1.5 pb-1">{[15, 30, 60, 120, 240].map((m) => <button key={m} type="button" className="rounded-full bg-white px-3 py-1.5 text-[13px] ring-1 ring-charcoal/15 hover:ring-navy/40" onClick={() => setV(String(m))}>{m < 60 ? `${m} min` : `${m / 60} h`}</button>)}</div>
+        <button className={btnPrimary} disabled={busy} onClick={async () => {
+          const n = Number(v); if (!(n >= 5 && n <= 1440)) { setErr('Between 5 minutes and 24 hours (1440).'); return; }
+          setBusy(true); setErr(''); try { await setSla(n); setSlaLocal(n); toast('Target saved'); } catch (x: any) { setErr(x.message); } setBusy(false);
+        }}>Save</button>
+      </div>
+      {err && <p className="err">{err}</p>}
+    </Panel>
   );
 }

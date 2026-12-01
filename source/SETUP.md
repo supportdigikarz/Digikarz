@@ -144,3 +144,14 @@ Admin panel → **Reports** (admins and managers). No setup needed: it works fro
 - **Download MIS**: one Excel-ready CSV with every table above for the chosen filters.
 
 Leads are counted by the day they arrived; disbursals by the day they were disbursed (the commission date).
+
+---
+
+## Phase 4: tasks, reminders and response time
+
+Already applied to the live database (`supabase/phase4_tasks.sql`).
+- **Tasks** (menu → Tasks): to-dos with due date & time, priority, optional lead, notes. Grouped Overdue / Today / Tomorrow / This week / Later. Agents create tasks for themselves; admins and managers can assign to anyone and see a **Team** view (open / overdue / today per person).
+- **Calendar**: month view of tasks and lead follow-up dates; missed ones in red.
+- **On a lead**: a Tasks box to add and tick off tasks for that customer (also logged in the lead history).
+- **Reminders**: a red count on the Tasks menu for your overdue tasks, a dashboard banner, and optional desktop pop-ups ("Turn on reminders") while the admin panel is open.
+- **Response time target** (Settings, admins): e.g. 60 minutes. New leads not worked on in that time show "Waiting …" in red on the leads list and a banner on the dashboard.

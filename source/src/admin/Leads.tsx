@@ -2,12 +2,13 @@ import { useMemo, useState } from 'react';
 import { Search, Plus, Download, CalendarClock, X } from 'lucide-react';
 import { Link, useRouter } from '../lib/router';
 import { PRODUCTS, STATUSES, SOURCES, can, bulkUpdate, createLead, toCSV, download, statusOf, statusLabel, type Lead, type Product, type Status } from '../lib/store';
+import { slaLate, waited } from '../lib/tasks';
 import { useAdmin, Panel, StatusBadge, ProductTag, short, ago, isDue, Modal, btnPrimary, btnGhost, sel, today } from './ui';
 
 type Range = 'all' | 'today' | '7' | '30' | 'month';
 
 export default function Leads({ query }: { query: URLSearchParams }) {
-  const { me, leads, team, reload, toast } = useAdmin();
+  const { me, leads, team, reload, toast, sla } = useAdmin();
   const { go } = useRouter();
   const [q, setQ] = useState('');
   const [status, setStatus] = useState<Status | 'all' | 'open'>((query.get('status') as Status) || 'all');
@@ -92,7 +93,7 @@ export default function Leads({ query }: { query: URLSearchParams }) {
               <td className="py-3 pl-4"><b className="block">{l.name}</b><span className="text-[12px] text-charcoal/55">{l.ref} · {l.mobile}{l.city ? ' · ' + l.city : ''}</span></td>
               <td><ProductTag p={l.product} />{l.card_name && <span className="block max-w-[180px] truncate text-[12px] text-charcoal/55">{l.card_name}</span>}</td>
               <td>{short(l.amount)}</td>
-              <td><StatusBadge s={l.status} p={l.product} />{isDue(l) && <span className="mt-1 block text-[11.5px] font-bold text-[#A2381F]">Follow-up due</span>}</td>
+              <td><StatusBadge s={l.status} p={l.product} />{isDue(l) && <span className="mt-1 block text-[11.5px] font-bold text-[#A2381F]">Follow-up due</span>}{slaLate(l, sla) && <span className="mt-1 block text-[11.5px] font-bold text-[#A2381F]" title={`Target: call within ${sla} minutes`}>Waiting {waited(l.created_at)}</span>}</td>
               <td className="text-[13px]">{who(l.assigned_to) || <span className="text-charcoal/40">—</span>}</td>
               <td className="pr-4 text-[13px] text-charcoal/60">{ago(l.created_at)}</td>
             </tr>))}</tbody>
@@ -104,7 +105,7 @@ export default function Leads({ query }: { query: URLSearchParams }) {
             <Link to={`admin/lead/${l.id}`} className="min-w-0 flex-1">
               <div className="flex items-start justify-between gap-2"><b className="truncate text-[15.5px]">{l.name}</b><span className="flex-none text-[12px] text-charcoal/50">{ago(l.created_at)}</span></div>
               <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1"><ProductTag p={l.product} />{l.amount ? <span className="text-[12.5px] font-semibold">{short(l.amount)}</span> : null}{l.city && <span className="text-[12.5px] text-charcoal/55">{l.city}</span>}</div>
-              <div className="mt-1.5 flex flex-wrap items-center gap-2"><StatusBadge s={l.status} p={l.product} />{isDue(l) && <span className="text-[11.5px] font-bold text-[#A2381F]">Follow-up due</span>}<span className="text-[12px] text-charcoal/50">{who(l.assigned_to) ? '→ ' + who(l.assigned_to) : 'Not assigned'}</span></div>
+              <div className="mt-1.5 flex flex-wrap items-center gap-2"><StatusBadge s={l.status} p={l.product} />{isDue(l) && <span className="text-[11.5px] font-bold text-[#A2381F]">Follow-up due</span>}{slaLate(l, sla) && <span className="text-[11.5px] font-bold text-[#A2381F]">Waiting {waited(l.created_at)}</span>}<span className="text-[12px] text-charcoal/50">{who(l.assigned_to) ? '→ ' + who(l.assigned_to) : 'Not assigned'}</span></div>
             </Link>
           </li>))}</ul>
         {!list.length && <p className="p-8 text-center text-[14.5px] text-charcoal/55">No leads match these filters.</p>}
