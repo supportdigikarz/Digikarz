@@ -4,7 +4,12 @@ import { createContext, useContext, useEffect, useState, type ReactNode, type Mo
  * Hash router using plain #name routes (e.g. #personal-loan, #card-cashback-select).
  * Swap for react-router with real paths when deployed on your own domain.
  */
-const read = () => (typeof window === 'undefined' ? '' : decodeURIComponent(window.location.hash.replace(/^#/, ''))) || 'home';
+const read = () => {
+  const h = typeof window === 'undefined' ? '' : window.location.hash.replace(/^#/, '');
+  // Supabase sign-in links (password reset, invite) land with #access_token=… — open the admin panel for those.
+  if (/(^|&)(access_token|error_code)=/.test(h)) return 'admin';
+  return decodeURIComponent(h) || 'home';
+};
 
 const Ctx = createContext<{ route: string; go: (r: string) => void }>({ route: 'home', go: () => {} });
 

@@ -89,7 +89,7 @@ function Loader({ done }: { done: boolean }) {
 
 export default function App() {
   const reduce = useReducedMotion();
-  const [ready, setReady] = useState(!!reduce || /^#admin/.test(window.location.hash));
+  const [ready, setReady] = useState(!!reduce || /^#(admin|access_token=|error_code=)/.test(window.location.hash));
   useEffect(() => { const t = setTimeout(() => setReady(true), 1100); return () => clearTimeout(t); }, []);
   return (
     <RouterProvider>

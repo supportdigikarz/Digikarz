@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
-import { LayoutDashboard, ListChecks, Package, Users, Settings as Cog, LogOut, Globe, RefreshCw, Loader2 } from 'lucide-react';
-import { getSession, listLeads, listMembers, signOut, can, LIVE, ROLES, type Lead, type Member } from '../lib/store';
+import { LayoutDashboard, ListChecks, Package, Users, Settings as Cog, LogOut, Globe, RefreshCw, Loader2, KeyRound } from 'lucide-react';
+import { getSession, listLeads, listMembers, signOut, can, LIVE, ROLES, RECOVERY, type Lead, type Member } from '../lib/store';
 import { Link } from '../lib/router';
 import { LogoMark } from '../components/Nav';
-import { Ctx } from './ui';
+import { Ctx, zoomed } from './ui';
+import { NewPasswordForm } from './Settings';
 import Login from './Login';
 import Dashboard from './Dashboard';
 import Leads from './Leads';
@@ -12,11 +13,25 @@ import Products from './Products';
 import Team from './Team';
 import Settings from './Settings';
 
+/** A reset / invite link that failed (e.g. expired) lands with #error_code=…&error_description=… */
+const linkError = () => {
+  const p = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  if (!p.get('error_code')) return '';
+  return p.get('error_code') === 'otp_expired' ? 'That email link has expired or was already used. Type your email and tap “Forgot password?” to get a new one.' : (p.get('error_description') || 'That email link did not work.').replace(/\+/g, ' ');
+};
+const cleanUrl = () => window.history.replaceState(null, '', window.location.pathname + window.location.search + '#admin');
+
 export default function AdminApp({ route }: { route: string }) {
   const [me, setMe] = useState<Member | null | undefined>(undefined);
-  useEffect(() => { document.title = 'Admin · DigiKarz'; getSession().then(setMe).catch(() => setMe(null)); }, []);
-  if (me === undefined) return <div className="grid min-h-screen place-items-center bg-ivory"><Loader2 className="size-6 animate-spin text-navy" /></div>;
-  if (!me) return <Login onIn={setMe} />;
+  const [notice] = useState(linkError);
+  const [recovering, setRecovering] = useState(RECOVERY);
+  useEffect(() => {
+    document.title = 'Admin · DigiKarz';
+    getSession().then(setMe).catch(() => setMe(null)).finally(() => { if (/(^#|&)(access_token|error_code)=/.test(window.location.hash)) cleanUrl(); });
+  }, []);
+  if (me === undefined) return <div style={zoomed} className="grid min-h-[var(--admin-vh)] place-items-center bg-ivory"><Loader2 className="size-6 animate-spin text-navy" /></div>;
+  if (!me) return <Login onIn={setMe} notice={notice} />;
+  if (recovering) return <SetPassword me={me} onDone={() => setRecovering(false)} />;
   return <Shell me={me} route={route} onOut={async () => { await signOut(); setMe(null); }} />;
 }
 
@@ -56,7 +71,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
 
   return (
     <Ctx.Provider value={{ me, leads, team, loading, reload, toast }}>
-      <div className="min-h-screen bg-[#F4F2EC] font-sans text-charcoal lg:pl-[248px]">
+      <div style={zoomed} className="min-h-[var(--admin-vh)] bg-[#F4F2EC] font-sans text-charcoal lg:pl-[248px]">
         {/* desktop sidebar */}
         <aside className="fixed inset-y-0 left-0 hidden w-[248px] flex-col bg-navy p-4 text-ivory lg:flex">
           <div className="flex items-center gap-2.5 px-2 py-2"><LogoMark size={36} /><div><p className="text-[18px] font-bold leading-none">Digi<span className="text-gold">Karz</span></p><p className="mt-1 text-[11.5px] text-ivory/60">Admin panel</p></div></div>
@@ -105,5 +120,17 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
         {msg && <div role="status" className="fixed inset-x-0 bottom-20 z-[95] mx-auto w-fit max-w-[90vw] rounded-full bg-charcoal px-5 py-2.5 text-[14px] font-semibold text-white shadow-lift lg:bottom-8">{msg}</div>}
       </div>
     </Ctx.Provider>
+  );
+}
+
+/** Shown after opening a password-reset or invite email: the person must choose a new password before continuing. */
+function SetPassword({ me, onDone }: { me: Member; onDone: () => void }) {
+  return (
+    <div style={zoomed} className="grid min-h-[var(--admin-vh)] place-items-center bg-ivory px-4 py-10">
+      <div className="w-full max-w-md rounded-[30px] bg-white p-7 shadow-lift md:p-9">
+        <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-navy text-gold"><KeyRound className="size-5" /></span><div><h1 className="text-[22px] font-bold leading-tight">Set a new password</h1><p className="text-[13px] text-charcoal/55">{me.email}</p></div></div>
+        <div className="mt-6"><NewPasswordForm submitLabel="Save and continue" onSaved={onDone} /></div>
+      </div>
+    </div>
   );
 }

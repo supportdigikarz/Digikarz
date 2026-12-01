@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { UserPlus, Pencil } from 'lucide-react';
-import { LIVE, ROLES, saveMember, statusOf, type Member, type Role } from '../lib/store';
+import { UserPlus, Pencil, KeyRound } from 'lucide-react';
+import { LIVE, ROLES, saveMember, statusOf, resetPassword, type Member, type Role } from '../lib/store';
 import { useAdmin, Panel, Modal, Switch, btnPrimary, sel, short } from './ui';
 
 const roleCls: Record<Role, string> = { admin: 'bg-navy text-ivory', manager: 'bg-ice text-navy', agent: 'bg-sand text-gold-dark' };
@@ -13,7 +13,7 @@ export default function Team() {
       <div className="flex items-center justify-between gap-3"><h1 className="text-[24px] font-bold md:text-[28px]">Team</h1><button className={btnPrimary} onClick={() => setEdit({ role: 'agent', active: true })}><UserPlus className="size-4" />Add member</button></div>
       <Panel>
         <p className="text-[13.5px] text-charcoal/65"><b>Admin:</b> everything. <b>Manager:</b> all leads, assigning, products. <b>Agent:</b> only leads assigned to them. Switch a member off when they leave, so they can no longer sign in. Their leads stay.</p>
-        {LIVE && <p className="mt-2 rounded-xl bg-ice px-3 py-2 text-[13px] text-navy">After adding someone here, create their login in Supabase → Authentication → Users → <b>Add user</b>, using the same email. They then sign in at your website’s <b>#admin</b> page.</p>}
+        {LIVE && <p className="mt-2 rounded-xl bg-ice px-3 py-2 text-[13px] text-navy">After adding someone here, create their login in Supabase → Authentication → Users → <b>Add user</b>, using the same email. Then open <b>Edit</b> on their card and tap <b>Send password link</b>: they get an email to choose their own password, and you never need to know it.</p>}
       </Panel>
       <div className="grid gap-3 md:grid-cols-2">
         {team.map((t) => {
@@ -59,9 +59,28 @@ function MemberModal({ m, onClose, onSaved }: { m: Partial<Member> | null; onClo
         <div><label className="label" htmlFor="tm-p">Phone (optional)</label><input id="tm-p" className={sel} inputMode="numeric" value={f.phone || ''} onChange={(e) => setF({ ...f, phone: e.target.value.replace(/\D/g, '').slice(0, 10) })} /></div>
         <div><label className="label" htmlFor="tm-r">Role</label><select id="tm-r" className={sel} value={f.role || 'agent'} disabled={self} onChange={(e) => setF({ ...f, role: e.target.value as Role })}>{Object.entries(ROLES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>{self && <p className="mt-1 text-[12px] text-charcoal/55">You can’t change your own role.</p>}</div>
         {m?.id && <div className="flex items-center justify-between rounded-xl bg-white px-3 py-2.5"><span className="text-[14px] font-semibold">Can sign in (active)</span><Switch label="Active" on={f.active !== false} disabled={self} onChange={(v) => setF({ ...f, active: v })} /></div>}
+        {m?.id && LIVE && <PasswordLink email={m.email || ''} />}
         {err && <p className="err">{err}</p>}
         <button className={btnPrimary} disabled={busy}>{m?.id ? 'Save' : 'Add member'}</button>
       </form>
     </Modal>
+  );
+}
+
+/** Admin sends a member an email link to set (or reset) their own password. Admins never see or type anyone else's password. */
+function PasswordLink({ email }: { email: string }) {
+  const [state, setState] = useState<'' | 'busy' | 'sent'>(''); const [err, setErr] = useState('');
+  return (
+    <div className="rounded-xl bg-white px-3 py-2.5">
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-[14px] font-semibold">Password</span>
+        <button type="button" disabled={state === 'busy'} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-sapphire disabled:opacity-60" onClick={async () => {
+          setState('busy'); setErr('');
+          try { await resetPassword(email); setState('sent'); } catch (x: any) { setErr(x.message); setState(''); }
+        }}><KeyRound className="size-3.5" />{state === 'sent' ? 'Send again' : 'Send password link'}</button>
+      </div>
+      <p className="mt-1 text-[12px] text-charcoal/55">{state === 'sent' ? `Sent to ${email}. The link works once and expires after a while.` : 'Emails them a link to choose a new password. Use it for new members, or when someone forgets theirs.'}</p>
+      {err && <p className="err mt-1">{/rate limit/i.test(err) ? 'Too many emails sent. Wait a minute and try again.' : err}</p>}
+    </div>
   );
 }

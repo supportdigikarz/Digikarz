@@ -14,6 +14,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 const URL = import.meta.env.VITE_SUPABASE_URL;
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 export const LIVE = !!(URL && KEY);
+/** True when the page was opened from a password-reset / invite email link (Supabase puts the token in the URL hash). */
+export const RECOVERY = typeof window !== 'undefined' && /(^#|&)type=(recovery|invite)(&|$)/.test(window.location.hash);
 
 /* ───────── types ───────── */
 export type Product = 'personal' | 'business' | 'securities' | 'card' | 'other';
@@ -80,9 +82,20 @@ const ls = {
 const K = { leads: 'dk_leads', act: 'dk_activity', team: 'dk_team', prod: 'dk_products', me: 'dk_me', seeded: 'dk_seeded_v1' };
 
 let _sb: SupabaseClient | null = null;
+let _sbReady: Promise<SupabaseClient> | null = null;
 async function sb() {
-  if (!_sb) { const { createClient } = await import('@supabase/supabase-js'); _sb = createClient(URL!, KEY!); }
-  return _sb;
+  if (_sb) return _sb;
+  if (!_sbReady) _sbReady = (async () => {
+    const { createClient } = await import('@supabase/supabase-js');
+    // detectSessionInUrl is off: Supabase would clear the #hash itself, which the hash router reads as "go to home".
+    // We read a reset / invite link's tokens here instead; AdminApp tidies the URL afterwards.
+    const c = createClient(URL!, KEY!, { auth: { detectSessionInUrl: false } });
+    const h = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const access_token = h.get('access_token'), refresh_token = h.get('refresh_token');
+    if (access_token && refresh_token) await c.auth.setSession({ access_token, refresh_token });
+    _sb = c; return c;
+  })();
+  return _sbReady;
 }
 const must = <T,>(r: { data: T; error: any }) => { if (r.error) throw new Error(r.error.message); return r.data; };
 
@@ -208,8 +221,17 @@ export async function signIn(email: string, password: string): Promise<Member> {
 }
 export async function resetPassword(email: string) {
   const c = await sb();
-  const { error } = await c.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin + window.location.pathname + '#admin' });
+  // No #admin here: Supabase appends its own #access_token=…&type=recovery, which the router sends to the admin panel.
+  const { error } = await c.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin + window.location.pathname });
   if (error) throw new Error(error.message);
+}
+export const PW_MIN = 8;
+export async function updatePassword(password: string) {
+  if (password.length < PW_MIN) throw new Error(`Use at least ${PW_MIN} characters.`);
+  if (!LIVE) throw new Error('Passwords can be changed once Supabase is connected. Demo mode has no passwords.');
+  const c = await sb();
+  const { error } = await c.auth.updateUser({ password });
+  if (error) throw new Error(/different from the old/i.test(error.message) ? 'Choose a password different from your current one.' : error.message);
 }
 export function signInDemo(role: Role): Member {
   seed();

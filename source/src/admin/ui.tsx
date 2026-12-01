@@ -1,9 +1,13 @@
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, type CSSProperties, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { PRODUCTS, PRODUCT_TONE, statusOf, statusLabel, type Lead, type Member, type Product, type Status } from '../lib/store';
 
 export type AdminCtx = { me: Member; leads: Lead[]; team: Member[]; loading: boolean; reload: () => Promise<void>; toast: (m: string) => void };
+/** The admin panel is drawn 25% smaller than the website, so more fits on each screen. Change ADMIN_SCALE to adjust. */
+export const ADMIN_SCALE = 0.75;
+export const zoomed = { zoom: ADMIN_SCALE, '--admin-vh': `calc(100dvh / ${ADMIN_SCALE})` } as CSSProperties;
+
 export const Ctx = createContext<AdminCtx>(null!);
 export const useAdmin = () => useContext(Ctx);
 
@@ -52,7 +56,7 @@ export function Modal({ open, onClose, title, children }: { open: boolean; onClo
       {open && (
         <motion.div className="fixed inset-0 z-[90] flex items-end justify-center bg-charcoal/40 p-0 backdrop-blur-sm sm:items-center sm:p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
           <motion.div role="dialog" aria-modal aria-label={title} onClick={(e) => e.stopPropagation()} initial={{ y: 40 }} animate={{ y: 0 }} exit={{ y: 40 }}
-            className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-[26px] bg-ivory p-5 shadow-lift sm:rounded-[26px] md:p-6">
+            className="max-h-[calc(var(--admin-vh,100dvh)*0.92)] w-full max-w-lg overflow-y-auto rounded-t-[26px] bg-ivory p-5 shadow-lift sm:rounded-[26px] md:p-6">
             <div className="mb-4 flex items-center justify-between"><h2 className="text-[19px] font-bold">{title}</h2><button onClick={onClose} className="grid size-10 place-items-center rounded-full hover:bg-white" aria-label="Close"><X className="size-5" /></button></div>
             {children}
           </motion.div>

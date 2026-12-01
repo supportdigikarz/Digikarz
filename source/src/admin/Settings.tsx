@@ -1,5 +1,6 @@
-import { Database, Download, RotateCcw, LogOut, Globe, Search } from 'lucide-react';
-import { LIVE, ROLES, STATUSES, can, resetDemo, toCSV, download } from '../lib/store';
+import { useState } from 'react';
+import { Database, Download, RotateCcw, LogOut, Globe, Search, Eye, EyeOff, Loader2 } from 'lucide-react';
+import { LIVE, ROLES, STATUSES, PW_MIN, can, resetDemo, toCSV, download, updatePassword } from '../lib/store';
 import { useAdmin, Panel, btnGhost, btnPrimary, today } from './ui';
 
 export default function Settings({ onOut }: { onOut: () => void }) {
@@ -11,6 +12,11 @@ export default function Settings({ onOut }: { onOut: () => void }) {
         <Panel title="My account">
           <dl className="grid gap-2 text-[14px]">{[['Name', me.name], ['Email', me.email], ['Role', ROLES[me.role]]].map(([k, v]) => <div key={k} className="flex justify-between gap-3 border-b border-charcoal/5 pb-2 last:border-0"><dt className="text-charcoal/55">{k}</dt><dd className="font-semibold [overflow-wrap:anywhere]">{v}</dd></div>)}</dl>
           <button className={`${btnGhost} mt-4`} onClick={onOut}><LogOut className="size-4" />Sign out</button>
+        </Panel>
+        <Panel title="Change password">
+          {LIVE
+            ? <NewPasswordForm submitLabel="Change password" onSaved={() => toast('Password changed')} />
+            : <p className="text-[14px] leading-relaxed text-charcoal/70">Demo mode has no passwords. Once Supabase is connected, each team member can change their own password here.</p>}
         </Panel>
         <Panel title="Database">
           <div className="flex items-start gap-3"><Database className={`mt-0.5 size-5 flex-none ${LIVE ? 'text-[#2F7D6B]' : 'text-gold-dark'}`} />
@@ -35,5 +41,29 @@ export default function Settings({ onOut }: { onOut: () => void }) {
         <p className="mt-3 text-[12.5px] text-charcoal/55">Customers track their application with the reference number (starts with DK) and their mobile number.</p>
       </Panel>
     </div>
+  );
+}
+
+/** New password + confirm. Used in Settings and on the "Set a new password" screen after a reset / invite email. */
+export function NewPasswordForm({ submitLabel, onSaved }: { submitLabel: string; onSaved: () => void }) {
+  const [pw, setPw] = useState(''); const [pw2, setPw2] = useState(''); const [show, setShow] = useState(false);
+  const [busy, setBusy] = useState(false); const [err, setErr] = useState('');
+  return (
+    <form noValidate className="grid gap-3" onSubmit={async (e) => {
+      e.preventDefault(); setErr('');
+      if (pw.length < PW_MIN) { setErr(`Use at least ${PW_MIN} characters.`); return; }
+      if (pw !== pw2) { setErr('The two passwords do not match.'); return; }
+      setBusy(true);
+      try { await updatePassword(pw); setPw(''); setPw2(''); onSaved(); } catch (x: any) { setErr(x.message); }
+      setBusy(false);
+    }}>
+      <div><label className="label" htmlFor="np-1">New password</label>
+        <div className="relative"><input id="np-1" type={show ? 'text' : 'password'} className="field pr-12" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} />
+          <button type="button" onClick={() => setShow(!show)} className="absolute inset-y-0 right-1 grid w-10 place-items-center text-charcoal/55" aria-label={show ? 'Hide password' : 'Show password'}>{show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}</button></div>
+        <p className="mt-1 text-[12px] text-charcoal/55">At least {PW_MIN} characters. A short sentence is easy to remember and hard to guess.</p></div>
+      <div><label className="label" htmlFor="np-2">Type it again</label><input id="np-2" type={show ? 'text' : 'password'} className="field" autoComplete="new-password" value={pw2} onChange={(e) => setPw2(e.target.value)} /></div>
+      {err && <p className="err" role="alert">{err}</p>}
+      <button className={btnPrimary} disabled={busy}>{busy ? <Loader2 className="size-4 animate-spin" /> : submitLabel}</button>
+    </form>
   );
 }
