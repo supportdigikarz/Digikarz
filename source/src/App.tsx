@@ -13,6 +13,7 @@ import Apply from './pages/Apply';
 import { EmiPage, EligibilityPage, TrackPage, AboutPage, ContactPage, LoginPage, PrivacyPage, TermsPage, GrievancePage, ArticlePage, NotFound } from './pages/Misc';
 import { cards, articles } from './data/content';
 import AdminApp from './admin/AdminApp';
+import CustomerUpload from './pages/Upload';
 
 const titles: Record<string, string> = {
   home: 'DigiKarz', 'personal-loan': 'Personal Loan', 'business-loan': 'Business Loan', 'loan-against-securities': 'Loan Against Shares, Mutual Funds & Insurance', 'apply-securities': 'Apply', 'apply-business': 'Apply', 'credit-cards': 'Credit Cards',
@@ -48,12 +49,13 @@ function Shell() {
   const reduce = useReducedMotion();
   const admin = route === 'admin' || route.startsWith('admin/') || route.startsWith('admin?');
   useEffect(() => {
-    if (admin) return;
+    if (admin || route.startsWith('upload/')) return;
     const card = cards.find((c) => c.id === route), art = articles.find((a) => a.id === route);
     const t = titles[route] || card?.name || art?.title || calcs.find((c) => c.id === route)?.title || (route === 'calculators' ? 'Calculators' : 'DigiKarz');
     document.title = route === 'home' ? 'DigiKarz — Loans and Credit Cards' : `${t} · DigiKarz`;
   }, [route]);
   if (admin) return <AdminApp route={route} />;
+  if (route.startsWith('upload/')) return <CustomerUpload token={route.slice(7)} />;
   return (
     <>
       <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }} className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-navy focus:px-5 focus:py-3 focus:text-ivory">Skip to content</a>
@@ -89,7 +91,7 @@ function Loader({ done }: { done: boolean }) {
 
 export default function App() {
   const reduce = useReducedMotion();
-  const [ready, setReady] = useState(!!reduce || /^#(admin|access_token=|error_code=)/.test(window.location.hash));
+  const [ready, setReady] = useState(!!reduce || /^#(admin|upload\/|access_token=|error_code=)/.test(window.location.hash));
   useEffect(() => { const t = setTimeout(() => setReady(true), 1100); return () => clearTimeout(t); }, []);
   return (
     <RouterProvider>

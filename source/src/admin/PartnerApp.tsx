@@ -6,6 +6,10 @@ import { partnerMe, partnerLeads, partnerEarnings, partnerSubmitLead, PARTNER_KI
 import { LogoMark } from '../components/Nav';
 import { Panel, StatusBadge, btnPrimary, btnGhost, sel, rupees, short, zoomed, dateTime } from './ui';
 import { NewPasswordForm } from './Settings';
+import { Modal } from './ui';
+import { UploadButton, StateIcon } from './Documents';
+import { partnerLeadDocs, uploadDoc, summarise, checkFile, DOC_HINTS, type DocState } from '../lib/docs';
+import { FileUp } from 'lucide-react';
 
 type Data = { me: PartnerMe | null; leads: PartnerLead[]; earnings: PartnerEarning[] };
 
@@ -30,7 +34,7 @@ export default function PartnerApp({ user, route, onOut }: { user: Member; route
   let body;
   if (!d) body = <div className="grid h-60 place-items-center"><Loader2 className="size-6 animate-spin text-navy" /></div>;
   else if (!d.me) body = <Panel><p className="text-[14.5px]">This login isn’t linked to a partner account yet. Please contact DigiKarz.</p></Panel>;
-  else if (page === 'leads') body = <MyLeads leads={d.leads} />;
+  else if (page === 'leads') body = <MyLeads leads={d.leads} partnerName={d.me.name} toast={toast} />;
   else if (page === 'add') body = <AddLead me={d.me} onDone={async (ref) => { await load(); toast(`Lead submitted · ${ref}`); }} />;
   else if (page === 'earnings') body = <Earnings me={d.me} rows={d.earnings} />;
   else if (page === 'account') body = <Account me={d.me} email={user.email} onOut={onOut} toast={toast} />;
@@ -80,7 +84,8 @@ function HomePage({ d }: { d: Required<Data> }) {
   );
 }
 
-function MyLeads({ leads }: { leads: PartnerLead[] }) {
+function MyLeads({ leads, partnerName, toast }: { leads: PartnerLead[]; partnerName: string; toast: (m: string) => void }) {
+  const [docsFor, setDocsFor] = useState<PartnerLead | null>(null);
   const [q, setQ] = useState(''); const [open, setOpen] = useState<'' | 'open' | 'closed'>('');
   const list = useMemo(() => leads.filter((l) => (!open || statusOf(l.status).open === (open === 'open')) && (!q || (l.name + l.ref + l.mobile_last4).toLowerCase().includes(q.toLowerCase()))), [leads, q, open]);
   return (
@@ -95,9 +100,40 @@ function MyLeads({ leads }: { leads: PartnerLead[] }) {
           <div key={l.ref} className="rounded-2xl bg-white p-4 shadow-soft ring-1 ring-charcoal/5">
             <div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="truncate font-semibold">{l.name} <span className="font-normal text-charcoal/50">· ••••{l.mobile_last4}</span></p><p className="text-[12.5px] text-charcoal/55">{l.ref} · {PRODUCTS[l.product]}{l.card_name ? ' · ' + l.card_name : ''}{l.city ? ' · ' + l.city : ''}</p></div><StatusBadge s={l.status} p={l.product} /></div>
             <p className="mt-2 text-[12.5px] text-charcoal/60">Sent {new Date(l.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} · updated {dateTime(l.updated_at)}{l.amount ? ' · asked ' + rupees(l.amount) : ''}{l.lender ? ' · ' + l.lender : ''}{l.sanctioned_amount ? ' · sanctioned ' + rupees(l.sanctioned_amount) : ''}{l.disbursed_amount ? ' · disbursed ' + rupees(l.disbursed_amount) : ''}</p>
+            {statusOf(l.status).open && <button className="mt-2 inline-flex items-center gap-1.5 text-[13px] font-semibold text-sapphire" onClick={() => setDocsFor(l)}><FileUp className="size-4" />Documents</button>}
           </div>
         ))}</div>}
+      <PartnerDocs lead={docsFor} partnerName={partnerName} onClose={() => setDocsFor(null)} toast={toast} />
     </div>
+  );
+}
+
+/** Partners upload documents for their own leads and see what arrived. They can't open the files. */
+function PartnerDocs({ lead, partnerName, onClose, toast }: { lead: PartnerLead | null; partnerName: string; onClose: () => void; toast: (m: string) => void }) {
+  const [docs, setDocs] = useState<DocState[] | null>(null);
+  const [busy, setBusy] = useState(''); const [err, setErr] = useState('');
+  const load = (id: string) => partnerLeadDocs(id).then(setDocs).catch((e) => setErr(e.message));
+  useEffect(() => { setDocs(null); setErr(''); if (lead) load(lead.id); }, [lead?.id]);
+  const send = async (type: string, files: File[]) => {
+    if (!lead) return; setBusy(type); setErr(''); const errs: string[] = []; let ok = 0;
+    for (const f of files) { const bad = checkFile(f); if (bad) { errs.push(bad); continue; } try { await uploadDoc(lead.id, type, f, 'partner', partnerName); ok++; } catch (x: any) { errs.push(`${f.name}: ${x.message}`); } }
+    await load(lead.id); setBusy(''); if (errs.length) setErr(errs.join(' ')); if (ok) toast(`${ok} file${ok > 1 ? 's' : ''} uploaded`);
+  };
+  return (
+    <Modal open={!!lead} onClose={onClose} title={lead ? `Documents · ${lead.name}` : 'Documents'}>
+      {!docs ? <div className="grid h-24 place-items-center"><Loader2 className="size-5 animate-spin text-navy" /></div> : <div className="grid gap-2">
+        {err && <p className="rounded-xl bg-[#FBE6E3] px-3 py-2 text-[13px] text-[#A2381F]">{err}</p>}
+        {summarise(lead!.product, docs).map((it) => (
+          <div key={it.id} className="flex items-start gap-2.5 rounded-xl bg-white p-3">
+            <span className="mt-0.5"><StateIcon s={it.state} /></span>
+            <div className="min-w-0 flex-1"><p className="text-[14px] font-semibold">{it.label}{!it.required && <span className="font-normal text-charcoal/50"> (optional)</span>}</p>
+              <p className="text-[12.5px] text-charcoal/60">{it.state === 'verified' ? 'Verified' : it.state === 'uploaded' ? `Received${it.count > 1 ? ` · ${it.count} files` : ''}, waiting for review` : it.state === 'rejected' ? `Rejected${it.reason ? `: ${it.reason}` : ''}. Please upload again.` : DOC_HINTS[it.id] || 'Not uploaded yet'}</p></div>
+            {it.state !== 'verified' && <UploadButton small label={it.count ? 'Add' : 'Upload'} busy={busy === it.id} onFiles={(f) => send(it.id, f)} />}
+          </div>
+        ))}
+        <p className="mt-1 text-[12px] text-charcoal/55">Once uploaded, files go straight to the DigiKarz team. For the customer’s privacy you can’t open them again from here. Masked Aadhaar only. PDF, JPG, PNG or WEBP up to 10 MB.</p>
+      </div>}
+    </Modal>
   );
 }
 

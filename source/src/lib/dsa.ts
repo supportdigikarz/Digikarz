@@ -58,7 +58,7 @@ export interface AuditEntry { id: number; at: string; actor: string; table_name:
 
 /* partner portal views (only what a partner is allowed to see) */
 export interface PartnerMe { id: string; name: string; firm_name?: string | null; kind: PartnerKind; mobile?: string | null; email?: string | null; city?: string | null; payout_pct: number; status: PartnerStatus; pan_last4?: string | null; bank_last4?: string | null; ifsc?: string | null; created_at: string }
-export interface PartnerLead { ref: string; created_at: string; updated_at: string; product: Product; name: string; mobile_last4: string; city?: string | null; amount?: number | null; card_name?: string | null; status: Status; lender?: string | null; sanctioned_amount?: number | null; disbursed_amount?: number | null }
+export interface PartnerLead { id: string; ref: string; created_at: string; updated_at: string; product: Product; name: string; mobile_last4: string; city?: string | null; amount?: number | null; card_name?: string | null; status: Status; lender?: string | null; sanctioned_amount?: number | null; disbursed_amount?: number | null }
 export interface PartnerEarning { ref: string; name: string; product: Product; lender?: string | null; disbursed_amount?: number | null; disbursed_on: string; partner_pct: number; partner_amount: number; partner_status: PayStatus; paid_on?: string | null; payout_ref?: string | null }
 
 /* ───────── checks used by the forms ───────── */
@@ -227,7 +227,7 @@ export async function partnerLeads(): Promise<PartnerLead[]> {
   if (LIVE) { const c = await sb(); return must(await c.rpc('partner_leads')) as PartnerLead[]; }
   seedDsa(); const pid = myPartnerId();
   return ls.get<Lead[]>(LEADS, []).filter((l) => pid && l.partner_id === pid).sort((a, b) => b.created_at.localeCompare(a.created_at))
-    .map((l) => ({ ref: l.ref, created_at: l.created_at, updated_at: l.updated_at, product: l.product, name: l.name, mobile_last4: l.mobile.slice(-4), city: l.city, amount: l.amount, card_name: l.card_name, status: l.status, lender: l.lender, sanctioned_amount: l.sanctioned_amount, disbursed_amount: l.disbursed_amount }));
+    .map((l) => ({ id: l.id, ref: l.ref, created_at: l.created_at, updated_at: l.updated_at, product: l.product, name: l.name, mobile_last4: l.mobile.slice(-4), city: l.city, amount: l.amount, card_name: l.card_name, status: l.status, lender: l.lender, sanctioned_amount: l.sanctioned_amount, disbursed_amount: l.disbursed_amount }));
 }
 export async function partnerEarnings(): Promise<PartnerEarning[]> {
   if (LIVE) { const c = await sb(); return must(await c.rpc('partner_earnings')) as PartnerEarning[]; }

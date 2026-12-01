@@ -111,3 +111,22 @@ Admin panel → **Audit log** (admins only). The database records every change t
 | Payout grid (rates) | ✔ edit | view | – | – |
 | Commissions | ✔ | ✔ | – | own payouts only |
 | Audit log | ✔ | – | – | – |
+
+---
+
+## Phase 2: document collection
+
+Already applied to the live database. For a new Supabase project: run `supabase/phase2_documents.sql` after phase 1, deploy the Edge Functions in `supabase/functions/` (`customer-upload` and `docs-retention`), and schedule `docs-retention` daily (pg_cron + pg_net, see the migration `phase2_docs_retention_schedule` in Supabase → Database → Migrations).
+
+**On a lead** (Admin panel → lead → **Documents**): a checklist per product (e.g. Personal Loan: PAN, masked Aadhaar, salary slips, bank statement). Upload files, open them (secure link valid 2 minutes), **Verify** or **Reject** with a reason. Admins can delete files.
+
+**Ask customer to upload**: creates a private link (`yourdomain/#upload/…`) for that application only, valid 7 days. Copy it or send it on WhatsApp. It is shown only once; you can switch it off any time. The customer sees their checklist, what's received and why anything was rejected, and can upload from their phone. They can't see or download files.
+
+**Partners**: in the partner portal, **My leads → Documents** lets a partner upload for their own leads and see the status. They can't open files.
+
+**Safety**
+- Files are in a private bucket (`lead-docs`); access follows the same rules as the lead (admin/manager, or the assigned agent).
+- Only PDF, JPG, PNG, WEBP up to 10 MB; the customer upload checks the file's real type.
+- **Masked Aadhaar only** (UIDAI rules). Never upload a full Aadhaar number.
+- **Automatic deletion:** every night at 3:00 AM IST, documents of leads closed (disbursed / rejected / not interested) for more than **90 days** are deleted. Reopening a lead stops the clock.
+- Every upload, review and deletion is in the lead history and the audit log.
