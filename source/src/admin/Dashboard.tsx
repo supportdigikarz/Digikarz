@@ -49,11 +49,11 @@ export default function Dashboard() {
 
       <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
         <Panel title="Leads in the last 14 days">
-          <div className="flex h-40 items-end gap-1.5">
+          <div className="flex h-56 items-end gap-1.5">
             {s.days.map((d) => (
               <div key={d.k} className="flex flex-1 flex-col items-center gap-1" title={`${d.k}: ${d.n}`}>
                 <span className="text-[10.5px] font-semibold text-charcoal/60">{d.n || ''}</span>
-                <div className="w-full rounded-t-md bg-sapphire/85" style={{ height: `${(d.n / maxDay) * 110 + 2}px` }} />
+                <div className="w-full rounded-t-md bg-sapphire/85" style={{ height: `${(d.n / maxDay) * 170 + 2}px` }} />
                 <span className="text-[10px] text-charcoal/50">{d.label}</span>
               </div>
             ))}

@@ -34,7 +34,7 @@ export default function AdminApp({ route }: { route: string }) {
     document.title = 'Admin · DigiKarz';
     getSession().then(setMe).catch(() => setMe(null)).finally(() => { if (/(^#|&)(access_token|error_code)=/.test(window.location.hash)) cleanUrl(); });
   }, []);
-  if (me === undefined) return <div style={zoomed} className="grid min-h-[var(--admin-vh)] place-items-center bg-ivory"><Loader2 className="size-6 animate-spin text-navy" /></div>;
+  if (me === undefined) return <div style={zoomed} className="admin-theme grid min-h-[var(--admin-vh)] place-items-center bg-ivory"><Loader2 className="size-6 animate-spin text-navy" /></div>;
   if (!me) return <Login onIn={setMe} notice={notice} />;
   if (recovering) return <SetPassword me={me} onDone={() => setRecovering(false)} />;
   const out = async () => { await signOut(); setMe(null); };
@@ -84,22 +84,22 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
 
   return (
     <Ctx.Provider value={{ me, leads, team: team.filter((t) => t.role !== 'partner'), members: team, loading, reload, toast }}>
-      <div style={zoomed} className="min-h-[var(--admin-vh)] bg-[#F4F2EC] font-sans text-charcoal lg:pl-[248px]">
+      <div style={zoomed} className="admin-theme min-h-[var(--admin-vh)] bg-[#EEF3FD] font-sans text-charcoal lg:pl-[248px]">
         {/* desktop sidebar */}
-        <aside className="fixed inset-y-0 left-0 hidden w-[248px] flex-col bg-navy p-4 text-ivory lg:flex">
-          <div className="flex items-center gap-2.5 px-2 py-2"><LogoMark size={36} /><div><p className="text-[18px] font-bold leading-none">Digi<span className="text-gold">Karz</span></p><p className="mt-1 text-[11.5px] text-ivory/60">Admin panel</p></div></div>
+        <aside className="fixed inset-y-0 left-0 hidden w-[248px] flex-col border-r border-[#DCE6FA] bg-white p-4 text-charcoal lg:flex">
+          <div className="flex items-center gap-2.5 px-2 py-2"><LogoMark size={36} /><div><p className="text-[18px] font-bold leading-none">Digi<span className="text-navy">Karz</span></p><p className="mt-1 text-[11.5px] text-charcoal/55">Admin panel</p></div></div>
           <nav className="mt-6 grid gap-1" aria-label="Admin">
             {nav.map(({ to, id, label, I }) => (
-              <Link key={id} to={to} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-[14.5px] font-semibold transition-colors ${active(id) ? 'bg-white/12 text-white' : 'text-ivory/70 hover:bg-white/5 hover:text-white'}`}>
-                <I className="size-[18px]" />{label}{id === 'leads' && newCount > 0 && <span className="ml-auto rounded-full bg-gold px-2 text-[12px] font-bold text-navy">{newCount}</span>}
+              <Link key={id} to={to} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-[14.5px] font-semibold transition-colors ${active(id) ? 'bg-navy text-white shadow-soft' : 'text-charcoal/70 hover:bg-ice hover:text-navy'}`}>
+                <I className="size-[18px]" />{label}{id === 'leads' && newCount > 0 && <span className="ml-auto rounded-full bg-[#FFE7A3] px-2 text-[12px] font-bold text-[#7A5200]">{newCount}</span>}
               </Link>
             ))}
           </nav>
           <div className="mt-auto grid gap-2">
-            <a href="#home" className="flex min-h-10 items-center gap-2 rounded-xl px-3 text-[13.5px] text-ivory/70 hover:text-white"><Globe className="size-4" />View website</a>
-            <div className="rounded-2xl bg-white/5 p-3">
-              <p className="truncate text-[14px] font-semibold">{me.name}</p><p className="text-[12px] text-ivory/60">{ROLES[me.role]} · {LIVE ? 'Live' : 'Demo mode'}</p>
-              <button onClick={onOut} className="mt-2 inline-flex items-center gap-1.5 text-[13px] font-semibold text-gold hover:underline"><LogOut className="size-3.5" />Sign out</button>
+            <a href="#home" className="flex min-h-10 items-center gap-2 rounded-xl px-3 text-[13.5px] text-charcoal/65 hover:text-navy"><Globe className="size-4" />View website</a>
+            <div className="rounded-2xl bg-ice p-3">
+              <p className="truncate text-[14px] font-semibold">{me.name}</p><p className="text-[12px] text-charcoal/55">{ROLES[me.role]} · {LIVE ? 'Live' : 'Demo mode'}</p>
+              <button onClick={onOut} className="mt-2 inline-flex items-center gap-1.5 text-[13px] font-semibold text-navy hover:underline"><LogOut className="size-3.5" />Sign out</button>
             </div>
           </div>
         </aside>
@@ -113,7 +113,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
           </div>
         </header>
 
-        <main className="mx-auto max-w-[1180px] px-3.5 pb-28 pt-4 md:px-6 lg:pb-12 lg:pt-7">
+        <main className="w-full px-3.5 pb-28 pt-4 md:px-6 lg:px-8 lg:pb-12 lg:pt-7">
           {!LIVE && <p className="mb-4 hidden rounded-2xl bg-sand px-4 py-2.5 text-[13px] text-[#5E4A26] ring-1 ring-gold/30 lg:block"><b>Demo mode.</b> Sample data saved only in this browser. Connect Supabase (see SETUP.md) to manage real leads.</p>}
           {err && <p className="mb-4 rounded-2xl bg-[#FBE6E3] px-4 py-3 text-[14px] text-[#A2381F]">{err}</p>}
           {body}
@@ -139,7 +139,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
 /** Shown after opening a password-reset or invite email: the person must choose a new password before continuing. */
 function SetPassword({ me, onDone }: { me: Member; onDone: () => void }) {
   return (
-    <div style={zoomed} className="grid min-h-[var(--admin-vh)] place-items-center bg-ivory px-4 py-10">
+    <div style={zoomed} className="admin-theme grid min-h-[var(--admin-vh)] place-items-center bg-ivory px-4 py-10">
       <div className="w-full max-w-md rounded-[30px] bg-white p-7 shadow-lift md:p-9">
         <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-navy text-gold"><KeyRound className="size-5" /></span><div><h1 className="text-[22px] font-bold leading-tight">Set a new password</h1><p className="text-[13px] text-charcoal/55">{me.email}</p></div></div>
         <div className="mt-6"><NewPasswordForm submitLabel="Save and continue" onSaved={onDone} /></div>

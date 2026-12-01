@@ -5,8 +5,8 @@ import { PRODUCTS, PRODUCT_TONE, statusOf, statusLabel, type Lead, type Member, 
 
 /** team = DigiKarz staff only; members = staff + partner logins (used by the Partners page). */
 export type AdminCtx = { me: Member; leads: Lead[]; team: Member[]; members: Member[]; loading: boolean; reload: () => Promise<void>; toast: (m: string) => void };
-/** The admin panel is drawn 25% smaller than the website, so more fits on each screen. Change ADMIN_SCALE to adjust. */
-export const ADMIN_SCALE = 0.75;
+/** The admin panel is drawn 20% smaller than the website, so more fits on each screen. Change ADMIN_SCALE to adjust. */
+export const ADMIN_SCALE = 0.8;
 export const zoomed = { zoom: ADMIN_SCALE, '--admin-vh': `calc(100dvh / ${ADMIN_SCALE})` } as CSSProperties;
 
 export const Ctx = createContext<AdminCtx>(null!);

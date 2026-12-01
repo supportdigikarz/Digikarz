@@ -9,7 +9,7 @@ export default function Login({ onIn, notice = '' }: { onIn: (m: Member) => void
   const [email, setEmail] = useState(''); const [pw, setPw] = useState('');
   const [busy, setBusy] = useState(false); const [err, setErr] = useState(notice); const [info, setInfo] = useState('');
   return (
-    <div style={zoomed} className="grid min-h-[var(--admin-vh)] place-items-center bg-[radial-gradient(60%_50%_at_20%_10%,#EAF0F9,transparent_70%),radial-gradient(50%_50%_at_90%_90%,#F3EEE2,transparent_70%)] bg-ivory px-4 py-10">
+    <div style={zoomed} className="admin-theme grid min-h-[var(--admin-vh)] place-items-center bg-[radial-gradient(60%_50%_at_20%_10%,#EAF0F9,transparent_70%),radial-gradient(50%_50%_at_90%_90%,#F3EEE2,transparent_70%)] bg-ivory px-4 py-10">
       <div className="w-full max-w-md rounded-[30px] bg-white p-7 shadow-lift md:p-9">
         <div className="flex items-center gap-3"><LogoMark size={44} /><div><p className="text-[22px] font-bold leading-none">Digi<span className="text-gold-dark">Karz</span></p><p className="mt-1 text-[13px] text-charcoal/55">Admin panel</p></div></div>
         {LIVE ? (

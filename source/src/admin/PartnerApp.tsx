@@ -37,17 +37,17 @@ export default function PartnerApp({ user, route, onOut }: { user: Member; route
   else body = <HomePage d={d as Required<Data>} />;
 
   return (
-    <div style={zoomed} className="min-h-[var(--admin-vh)] bg-[#F4F2EC] font-sans text-charcoal lg:pl-[248px]">
-      <aside className="fixed inset-y-0 left-0 hidden w-[248px] flex-col bg-navy p-4 text-ivory lg:flex">
-        <div className="flex items-center gap-2.5 px-2 py-2"><LogoMark size={36} /><div><p className="text-[18px] font-bold leading-none">Digi<span className="text-gold">Karz</span></p><p className="mt-1 text-[11.5px] text-ivory/60">Partner portal</p></div></div>
+    <div style={zoomed} className="admin-theme min-h-[var(--admin-vh)] bg-[#EEF3FD] font-sans text-charcoal lg:pl-[248px]">
+      <aside className="fixed inset-y-0 left-0 hidden w-[248px] flex-col border-r border-[#DCE6FA] bg-white p-4 text-charcoal lg:flex">
+        <div className="flex items-center gap-2.5 px-2 py-2"><LogoMark size={36} /><div><p className="text-[18px] font-bold leading-none">Digi<span className="text-navy">Karz</span></p><p className="mt-1 text-[11.5px] text-charcoal/55">Partner portal</p></div></div>
         <nav className="mt-6 grid gap-1" aria-label="Partner">{nav.map(({ to, id, label, I }) => (
-          <Link key={id} to={to} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-[14.5px] font-semibold ${page === id ? 'bg-white/12 text-white' : 'text-ivory/70 hover:bg-white/5 hover:text-white'}`}><I className="size-[18px]" />{label}</Link>
+          <Link key={id} to={to} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-[14.5px] font-semibold ${page === id ? 'bg-navy text-white shadow-soft' : 'text-charcoal/70 hover:bg-ice hover:text-navy'}`}><I className="size-[18px]" />{label}</Link>
         ))}</nav>
-        <div className="mt-auto rounded-2xl bg-white/5 p-3"><p className="truncate text-[14px] font-semibold">{d?.me?.name || user.name}</p><p className="text-[12px] text-ivory/60">Partner{LIVE ? '' : ' · Demo mode'}</p>
-          <button onClick={onOut} className="mt-2 inline-flex items-center gap-1.5 text-[13px] font-semibold text-gold hover:underline"><LogOut className="size-3.5" />Sign out</button></div>
+        <div className="mt-auto rounded-2xl bg-ice p-3"><p className="truncate text-[14px] font-semibold">{d?.me?.name || user.name}</p><p className="text-[12px] text-charcoal/55">Partner{LIVE ? '' : ' · Demo mode'}</p>
+          <button onClick={onOut} className="mt-2 inline-flex items-center gap-1.5 text-[13px] font-semibold text-navy hover:underline"><LogOut className="size-3.5" />Sign out</button></div>
       </aside>
       <header className="sticky top-0 z-40 flex items-center gap-2 border-b border-charcoal/5 bg-ivory/90 px-4 py-2.5 backdrop-blur lg:hidden"><LogoMark size={32} /><p className="text-[16px] font-bold">Digi<span className="text-gold-dark">Karz</span> <span className="text-[12px] font-semibold text-charcoal/50">Partner</span></p></header>
-      <main className="mx-auto max-w-[1100px] px-3.5 pb-28 pt-4 md:px-6 lg:pb-12 lg:pt-7">
+      <main className="w-full px-3.5 pb-28 pt-4 md:px-6 lg:px-8 lg:pb-12 lg:pt-7">
         {err && <p className="mb-4 rounded-2xl bg-[#FBE6E3] px-4 py-3 text-[14px] text-[#A2381F]">{err}</p>}
         {body}
       </main>
