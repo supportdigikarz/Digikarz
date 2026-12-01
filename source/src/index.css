@@ -2,26 +2,26 @@
 VOICE: private-bank calm — few hues, fine detail, lots of air.
 IDEA: an engraved banknote / private-bank lobby: ivory stone, navy lacquer, gold leaf.
 PICTURE: floating metal cards over glass and an arched colonnade, lit from top-left.
-COLOUR and TYPE: white ground, bright blue dominant, multi-colour accents (amber, purple, pink, green, orange, cyan); Manrope throughout.
+COLOUR and TYPE: HDFC-style palette: white ground, HDFC blue #004C8F dominant, HDFC red #ED232A accent; Manrope throughout.
 LAYOUT: editorial bands to 1240px, full-bleed navy bands for rhythm.
 */
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #F5F8FF;
+  --color-ivory: #F4F8FC;
   --color-pearl: #FFFFFF;
-  --color-navy: #1E40AF;
-  --color-sapphire: #2563EB;
-  --color-gold: #FBBF24;
-  --color-gold-dark: #B45309;
+  --color-navy: #004C8F;
+  --color-sapphire: #0062B1;
+  --color-gold: #ED232A;
+  --color-gold-dark: #C8102E;
   --color-charcoal: #0F172A;
-  --color-ice: #E8F0FF;
-  --color-blush: #FCE7F3;
-  --color-sky: #E0F2FE;
-  --color-sand: #FFF7E6;
+  --color-ice: #E6F0F9;
+  --color-blush: #FDECEC;
+  --color-sky: #E6F3FB;
+  --color-sand: #F2F6FB;
   --font-serif: "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
-  --shadow-soft: 0 1px 2px rgba(30,64,175,.05), 0 12px 40px -12px rgba(30,64,175,.18);
+  --shadow-soft: 0 1px 2px rgba(0,76,143,.05), 0 12px 40px -12px rgba(0,76,143,.18);
   --shadow-lift: 0 2px 4px rgba(17,26,44,.05), 0 30px 70px -20px rgba(11,31,63,.28);
 }
 
@@ -48,7 +48,7 @@ h1, h2, h3, .serif { font-family: var(--font-serif); letter-spacing: -0.025em; t
   border: 1px solid rgba(255,255,255,.7);
 }
 .gold-text {
-  background: linear-gradient(100deg, #2563EB, #7C3AED 40%, #DB2777 70%, #F59E0B);
+  background: linear-gradient(100deg, #004C8F, #0062B1 45%, #ED232A);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .hairline { border-color: rgba(17,26,44,.08); }
@@ -87,12 +87,15 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 
 /* Admin panel & partner portal: white and blue theme (the public website keeps its own colours). */
 .admin-theme {
-  --color-ivory: #F5F8FF;      /* light tiles, button text */
-  --color-sand: #EAF1FF;       /* soft highlight boxes */
-  --color-ice: #E6EEFF;
-  --color-navy: #1E4FD8;       /* primary blue: buttons, active menu */
-  --color-sapphire: #1E4FD8;
-  --color-gold: #3B82F6;       /* accent */
-  --color-gold-dark: #1E4FD8;
-  --shadow-soft: 0 1px 2px rgba(30,79,216,.05), 0 10px 30px -14px rgba(30,79,216,.18);
+  --color-ivory: #F4F8FC;
+  --color-sand: #E6F0F9;
+  --color-ice: #E6F0F9;
+  --color-navy: #004C8F;       /* HDFC blue: buttons, active menu */
+  --color-sapphire: #0062B1;
+  --color-gold: #ED232A;       /* HDFC red accent */
+  --color-gold-dark: #C8102E;
+  --shadow-soft: 0 1px 2px rgba(0,76,143,.05), 0 10px 30px -14px rgba(0,76,143,.18);
 }
+
+/* Highlight text in the accent colour sits mostly on blue bands: a lighter red keeps it readable there (contrast ≥ 4.5:1). */
+.text-gold { color: #FFA3A7; }

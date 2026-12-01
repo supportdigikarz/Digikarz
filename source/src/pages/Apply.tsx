@@ -28,7 +28,7 @@ function Pending({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="flex gap-4 rounded-2xl bg-sand p-5 ring-1 ring-gold/30">
       <Lock className="mt-0.5 size-5 flex-none text-gold-dark" aria-hidden />
-      <div><p className="font-semibold text-[#92400E]">{title}</p><p className="mt-1 text-[14px] leading-relaxed text-[#92400E]/85">{children}</p></div>
+      <div><p className="font-semibold text-[#9B0F1E]">{title}</p><p className="mt-1 text-[14px] leading-relaxed text-[#9B0F1E]/85">{children}</p></div>
     </div>
   );
 }
@@ -107,7 +107,7 @@ export default function Apply({ initialProduct = 'personal' }: { initialProduct?
     /* 0 */ <div className="grid gap-6" key={0}>
       <fieldset><legend className="label">What do you need?</legend>
         <div className="grid gap-3 sm:grid-cols-3">{[['personal', 'Personal Loan'], ['business', 'Business Loan'], ['securities', 'Loan Against Shares / Mutual Funds / Insurance']].map(([v, l]) => (
-          <label key={v} className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-[15px] font-semibold ring-1 ${d.product === v ? 'bg-ice text-navy ring-sapphire' : 'bg-ivory ring-charcoal/10'}`}><input type="radio" name="product" className="accent-[#1E40AF]" checked={d.product === v} onChange={() => setD({ ...d, product: v })} />{l}</label>))}
+          <label key={v} className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-[15px] font-semibold ring-1 ${d.product === v ? 'bg-ice text-navy ring-sapphire' : 'bg-ivory ring-charcoal/10'}`}><input type="radio" name="product" className="accent-[#004C8F]" checked={d.product === v} onChange={() => setD({ ...d, product: v })} />{l}</label>))}
         </div></fieldset>
       <Field id="ap-mob" label="Mobile number" error={show('mobile')}>
         <div className="flex gap-2"><span className="field !w-auto flex items-center font-semibold text-charcoal/60">+91</span><input id="ap-mob" className="field" inputMode="numeric" autoComplete="tel-national" value={d.mobile} onChange={set('mobile', (v) => v.replace(/\D/g, '').slice(0, 10))} {...a('mobile')} /></div>
@@ -147,7 +147,7 @@ export default function Apply({ initialProduct = 'personal' }: { initialProduct?
       <div className="grid gap-5" key={3}>
         <fieldset><legend className="label">What will you pledge? (choose one or more)</legend>
           <div className="grid gap-3 sm:grid-cols-3">{['Shares', 'Mutual funds', 'Insurance policy'].map((x) => (
-            <label key={x} className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl px-4 text-[15px] font-semibold ring-1 ${pledge.includes(x) ? 'bg-ice text-navy ring-sapphire' : 'bg-ivory ring-charcoal/10'}`}><input type="checkbox" className="size-4 accent-[#1E40AF]" checked={pledge.includes(x)} onChange={() => setPledge(pledge.includes(x) ? pledge.filter((y) => y !== x) : [...pledge, x])} />{x}</label>))}
+            <label key={x} className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl px-4 text-[15px] font-semibold ring-1 ${pledge.includes(x) ? 'bg-ice text-navy ring-sapphire' : 'bg-ivory ring-charcoal/10'}`}><input type="checkbox" className="size-4 accent-[#004C8F]" checked={pledge.includes(x)} onChange={() => setPledge(pledge.includes(x) ? pledge.filter((y) => y !== x) : [...pledge, x])} />{x}</label>))}
           </div>
           {show('pledge') && <p className="err">{show('pledge')}</p>}
         </fieldset>
@@ -168,7 +168,7 @@ export default function Apply({ initialProduct = 'personal' }: { initialProduct?
       <fieldset className="grid gap-3"><legend className="label">Your permission</legend>
         {([['share', 'I allow DigiKarz to share my application with its lending partner(s) so they can review it.', true], ['bureau', 'I allow the lender to check my credit score and credit report for this application.', true], ['terms', <>I have read the <Link to="terms" className="font-semibold text-navy underline">Terms</Link> and <Link to="privacy" className="font-semibold text-navy underline">Privacy Policy</Link>.</>, true], ['comms', 'Send me updates by SMS, email or WhatsApp.', false]] as const).map(([k, l, req]) => (
           <label key={k} className="flex cursor-pointer gap-3 rounded-2xl bg-ivory p-4 text-[15px] leading-relaxed ring-1 ring-charcoal/5">
-            <input type="checkbox" className="mt-1 size-5 flex-none accent-[#1E40AF]" checked={consent[k]} onChange={(e) => setConsent({ ...consent, [k]: e.target.checked })} />
+            <input type="checkbox" className="mt-1 size-5 flex-none accent-[#004C8F]" checked={consent[k]} onChange={(e) => setConsent({ ...consent, [k]: e.target.checked })} />
             <span>{l} {req ? <span className="text-[#A2381F]" aria-label="required">*</span> : <span className="text-charcoal/50">(optional)</span>}</span>
           </label>
         ))}
@@ -177,7 +177,7 @@ export default function Apply({ initialProduct = 'personal' }: { initialProduct?
       </fieldset>
       <fieldset><legend className="label">How do you want to do KYC?</legend>
         <div className="grid gap-3 sm:grid-cols-3">{['DigiLocker', 'Existing KYC record (CKYC)', 'Video call KYC'].map((m) => (
-          <label key={m} className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl px-4 text-[15px] font-semibold ring-1 ${kycMethod === m ? 'bg-ice text-navy ring-sapphire' : 'bg-ivory ring-charcoal/10'}`}><input type="radio" name="kyc" className="accent-[#1E40AF]" checked={kycMethod === m} onChange={() => setKycMethod(m)} />{m}</label>))}
+          <label key={m} className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl px-4 text-[15px] font-semibold ring-1 ${kycMethod === m ? 'bg-ice text-navy ring-sapphire' : 'bg-ivory ring-charcoal/10'}`}><input type="radio" name="kyc" className="accent-[#004C8F]" checked={kycMethod === m} onChange={() => setKycMethod(m)} />{m}</label>))}
         </div>
         {show('kyc') && <p className="err">{show('kyc')}</p>}
       </fieldset>
@@ -242,7 +242,7 @@ export default function Apply({ initialProduct = 'personal' }: { initialProduct?
       <dl className="grid gap-x-8 gap-y-3 rounded-[24px] bg-ivory p-6 text-[15px] sm:grid-cols-2">
         {[['Product', las ? 'Loan Against Investments' : biz ? 'Business Loan' : 'Personal Loan'], ['Mobile', d.mobile ? `+91 ••••••${d.mobile.slice(-4)}` : '—'], ['Name', d.name || '—'], ['PAN', d.pan ? `•••••${d.pan.slice(5)}` : '—'], ['Amount', inr(num(d.amount))], [las ? 'Pledging' : 'Purpose', (las ? pledge.join(', ') : d.purpose) || '—'], ['KYC method', kycMethod || '—'], ['Documents', `${Object.values(files).filter(Boolean).length} attached`]].map(([k, v]) => <div key={k} className="flex justify-between gap-3 border-b hairline pb-2"><dt className="text-charcoal/60">{k}</dt><dd className="font-semibold">{v}</dd></div>)}
       </dl>
-      <label className="flex cursor-pointer gap-3 rounded-2xl bg-white p-4 text-[15px] ring-1 ring-charcoal/10"><input type="checkbox" className="mt-1 size-5 flex-none accent-[#1E40AF]" checked={declare} onChange={(e) => setDeclare(e.target.checked)} /><span>I confirm my details are true and complete. I understand the lender decides whether to approve. <span className="text-[#A2381F]">*</span></span></label>
+      <label className="flex cursor-pointer gap-3 rounded-2xl bg-white p-4 text-[15px] ring-1 ring-charcoal/10"><input type="checkbox" className="mt-1 size-5 flex-none accent-[#004C8F]" checked={declare} onChange={(e) => setDeclare(e.target.checked)} /><span>I confirm my details are true and complete. I understand the lender decides whether to approve. <span className="text-[#A2381F]">*</span></span></label>
       {show('declare') && <p className="err">{show('declare')}</p>}
       {msg[9] && <Pending title="Application not submitted">{msg[9]} Please try again in a moment.</Pending>}
       <p className="text-[13px] text-charcoal/55">Your PAN and date of birth are not saved. Only your contact, work and loan details go to the DigiKarz team.</p>
@@ -285,7 +285,7 @@ export default function Apply({ initialProduct = 'personal' }: { initialProduct?
 
   return (
     <section className="relative pt-28 pb-14">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_40%_at_80%_0%,#E8F0FF,transparent_70%)]" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_40%_at_80%_0%,#E6F0F9,transparent_70%)]" aria-hidden />
       <div className="wrap relative">
         <p className="inline-flex items-center gap-3 text-sm font-semibold text-gold-dark"><span className="h-px w-8 bg-gold" />Apply online</p>
         <h1 className="mt-4 text-[clamp(26px,3vw,36px)] font-semibold">Apply in a few easy steps.</h1>
@@ -299,7 +299,7 @@ export default function Apply({ initialProduct = 'personal' }: { initialProduct?
               {STEPS.map((s, i) => (
                 <li key={s}>
                   <button disabled={i > step || submitted !== null && i < 10} onClick={() => go(i)} className={`flex min-h-11 w-full items-center gap-3 rounded-2xl px-3 text-left text-[14px] font-medium transition-colors ${i === step ? 'bg-white text-navy shadow-soft' : i < step ? 'text-charcoal/80 hover:bg-white/60' : 'text-charcoal/40'}`} aria-current={i === step ? 'step' : undefined}>
-                    <span className={`grid size-7 flex-none place-items-center rounded-full text-[12px] font-bold ${i < step ? 'bg-navy text-ivory' : i === step ? 'bg-gold text-charcoal' : 'bg-white ring-1 ring-charcoal/10'}`}>{i < step ? <Check className="size-3.5" /> : i + 1}</span>{s}
+                    <span className={`grid size-7 flex-none place-items-center rounded-full text-[12px] font-bold ${i < step ? 'bg-navy text-ivory' : i === step ? 'bg-gold text-white' : 'bg-white ring-1 ring-charcoal/10'}`}>{i < step ? <Check className="size-3.5" /> : i + 1}</span>{s}
                   </button>
                 </li>
               ))}

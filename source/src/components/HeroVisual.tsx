@@ -30,17 +30,17 @@ export default function HeroVisual() {
         <svg viewBox="0 0 500 420" className="h-full w-full" aria-hidden>
           <defs>
             <linearGradient id="hv-col" x1="0" x2="1"><stop offset="0" stopColor="#EFE9DC" /><stop offset=".45" stopColor="#FFFFFF" /><stop offset="1" stopColor="#E2D9C6" /></linearGradient>
-            <linearGradient id="hv-arch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#E8F0FF" /><stop offset="1" stopColor="#F5F8FF" /></linearGradient>
+            <linearGradient id="hv-arch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#E6F0F9" /><stop offset="1" stopColor="#F4F8FC" /></linearGradient>
           </defs>
           {[0, 1, 2].map((i) => (
             <g key={i} transform={`translate(${40 + i * 150} 0)`}>
               <path d="M0 420 V140 a60 60 0 0 1 120 0 V420" fill="url(#hv-arch)" />
-              <path d="M0 420 V140 a60 60 0 0 1 120 0 V420" fill="none" stroke="#FBBF24" strokeOpacity=".5" />
+              <path d="M0 420 V140 a60 60 0 0 1 120 0 V420" fill="none" stroke="#ED232A" strokeOpacity=".5" />
             </g>
           ))}
           {[0, 1, 2, 3].map((i) => <rect key={i} x={22 + i * 150} y="60" width="36" height="360" fill="url(#hv-col)" />)}
           <rect x="10" y="44" width="480" height="16" fill="url(#hv-col)" />
-          <line x1="10" y1="44" x2="490" y2="44" stroke="#FBBF24" strokeOpacity=".6" />
+          <line x1="10" y1="44" x2="490" y2="44" stroke="#ED232A" strokeOpacity=".6" />
         </svg>
       </motion.div>
 
@@ -50,7 +50,7 @@ export default function HeroVisual() {
       {/* gold ring sculpture */}
       <motion.div style={mid} className="absolute right-[6%] top-[8%] w-[30%]">
         <div style={{ ['--r' as string]: '0deg', animation: reduce ? undefined : 'floaty 9s ease-in-out infinite' }}>
-          <div className="aspect-square rounded-full" style={{ background: 'conic-gradient(from 210deg,#B45309,#FEF3C7,#FBBF24,#7A5F31,#FDE68A,#B45309)', WebkitMask: 'radial-gradient(circle, transparent 54%, #000 55%)', mask: 'radial-gradient(circle, transparent 54%, #000 55%)', filter: 'drop-shadow(0 20px 30px rgba(140,111,60,.35))' }} />
+          <div className="aspect-square rounded-full" style={{ background: 'conic-gradient(from 210deg,#C8102E,#FDE8E9,#ED232A,#7A5F31,#FFB3B6,#C8102E)', WebkitMask: 'radial-gradient(circle, transparent 54%, #000 55%)', mask: 'radial-gradient(circle, transparent 54%, #000 55%)', filter: 'drop-shadow(0 20px 30px rgba(140,111,60,.35))' }} />
         </div>
       </motion.div>
 

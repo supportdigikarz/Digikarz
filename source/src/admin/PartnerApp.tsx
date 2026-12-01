@@ -37,8 +37,8 @@ export default function PartnerApp({ user, route, onOut }: { user: Member; route
   else body = <HomePage d={d as Required<Data>} />;
 
   return (
-    <div style={zoomed} className="admin-theme min-h-[var(--admin-vh)] bg-[#EEF3FD] font-sans text-charcoal lg:pl-[248px]">
-      <aside className="fixed inset-y-0 left-0 hidden w-[248px] flex-col border-r border-[#DCE6FA] bg-white p-4 text-charcoal lg:flex">
+    <div style={zoomed} className="admin-theme min-h-[var(--admin-vh)] bg-[#EEF4FA] font-sans text-charcoal lg:pl-[248px]">
+      <aside className="fixed inset-y-0 left-0 hidden w-[248px] flex-col border-r border-[#D6E4F2] bg-white p-4 text-charcoal lg:flex">
         <div className="flex items-center gap-2.5 px-2 py-2"><LogoMark size={36} /><div><p className="text-[18px] font-bold leading-none">Digi<span className="text-navy">Karz</span></p><p className="mt-1 text-[11.5px] text-charcoal/55">Partner portal</p></div></div>
         <nav className="mt-6 grid gap-1" aria-label="Partner">{nav.map(({ to, id, label, I }) => (
           <Link key={id} to={to} className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-[14.5px] font-semibold ${page === id ? 'bg-navy text-white shadow-soft' : 'text-charcoal/70 hover:bg-ice hover:text-navy'}`}><I className="size-[18px]" />{label}</Link>

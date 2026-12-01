@@ -10,27 +10,27 @@ import { themes } from '../components/ProductCard';
 function GroupArt({ id }: { id: 'emi' | 'eligibility' | 'investment' }) {
   const g = (
     <defs>
-      <linearGradient id={`ga-${id}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FEF3C7" /><stop offset="1" stopColor="#D97706" /></linearGradient>
+      <linearGradient id={`ga-${id}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FDE8E9" /><stop offset="1" stopColor="#C8102E" /></linearGradient>
     </defs>
   );
   if (id === 'emi') return (
     <svg viewBox="0 0 140 100" className="h-full w-full" aria-hidden>{g}
-      <path d="M86 26 L112 14 L138 26 Z" fill="#1E40AF" />
-      {[92, 104, 116, 128].map((x) => <rect key={x} x={x - 2} y="28" width="5" height="30" fill="#2563EB" />)}
-      <rect x="86" y="58" width="52" height="5" fill="#1E40AF" />
-      <rect x="36" y="34" width="44" height="60" rx="7" fill="#fff" stroke="#1E40AF" strokeWidth="2.5" />
-      <rect x="42" y="40" width="32" height="12" rx="2" fill="#E8F0FF" /><text x="70" y="50" textAnchor="end" fontSize="9" fontWeight="700" fill="#1E40AF" fontFamily="Manrope">₹</text>
-      {[0, 1, 2].map((r) => [0, 1, 2].map((c) => <rect key={`${r}${c}`} x={43 + c * 11} y={58 + r * 11} width="8" height="7" rx="1.5" fill={r === 2 && c === 2 ? '#FBBF24' : '#D3DEEC'} />))}
-      <circle cx="20" cy="70" r="14" fill={`url(#ga-${id})`} /><text x="20" y="75" textAnchor="middle" fontSize="14" fontWeight="800" fill="#92400E" fontFamily="Manrope">₹</text>
+      <path d="M86 26 L112 14 L138 26 Z" fill="#004C8F" />
+      {[92, 104, 116, 128].map((x) => <rect key={x} x={x - 2} y="28" width="5" height="30" fill="#0062B1" />)}
+      <rect x="86" y="58" width="52" height="5" fill="#004C8F" />
+      <rect x="36" y="34" width="44" height="60" rx="7" fill="#fff" stroke="#004C8F" strokeWidth="2.5" />
+      <rect x="42" y="40" width="32" height="12" rx="2" fill="#E6F0F9" /><text x="70" y="50" textAnchor="end" fontSize="9" fontWeight="700" fill="#004C8F" fontFamily="Manrope">₹</text>
+      {[0, 1, 2].map((r) => [0, 1, 2].map((c) => <rect key={`${r}${c}`} x={43 + c * 11} y={58 + r * 11} width="8" height="7" rx="1.5" fill={r === 2 && c === 2 ? '#ED232A' : '#D3DEEC'} />))}
+      <circle cx="20" cy="70" r="14" fill={`url(#ga-${id})`} /><text x="20" y="75" textAnchor="middle" fontSize="14" fontWeight="800" fill="#9B0F1E" fontFamily="Manrope">₹</text>
       <circle cx="104" cy="82" r="10" fill={`url(#ga-${id})`} />
     </svg>
   );
   if (id === 'eligibility') return (
     <svg viewBox="0 0 140 100" className="h-full w-full" aria-hidden>{g}
-      <rect x="62" y="6" width="50" height="66" rx="6" fill="#fff" stroke="#1E40AF" strokeWidth="2.5" />
-      <rect x="76" y="2" width="22" height="9" rx="3" fill="#1E40AF" />
+      <rect x="62" y="6" width="50" height="66" rx="6" fill="#fff" stroke="#004C8F" strokeWidth="2.5" />
+      <rect x="76" y="2" width="22" height="9" rx="3" fill="#004C8F" />
       {[22, 36, 50].map((y) => <g key={y}><circle cx="72" cy={y} r="4" fill="none" stroke="#2F7D6B" strokeWidth="2" /><path d={`M70 ${y} l1.6 1.6 l3 -3`} stroke="#2F7D6B" strokeWidth="1.6" fill="none" /><rect x="80" y={y - 2} width="24" height="4" rx="2" fill="#D3DEEC" /></g>)}
-      <rect x="20" y="40" width="40" height="54" rx="7" fill="#fff" stroke="#1E40AF" strokeWidth="2.5" />
+      <rect x="20" y="40" width="40" height="54" rx="7" fill="#fff" stroke="#004C8F" strokeWidth="2.5" />
       <rect x="26" y="46" width="28" height="10" rx="2" fill="#E6F5F0" />
       {[0, 1, 2].map((r) => [0, 1].map((c) => <rect key={`${r}${c}`} x={27 + c * 14} y={62 + r * 10} width="11" height="6" rx="1.5" fill={r === 2 && c === 1 ? '#2F7D6B' : '#D3DEEC'} />))}
       <circle cx="122" cy="80" r="12" fill={`url(#ga-${id})`} /><path d="M116 80 l4 4 l8 -8" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" />
@@ -38,12 +38,12 @@ function GroupArt({ id }: { id: 'emi' | 'eligibility' | 'investment' }) {
   );
   return (
     <svg viewBox="0 0 140 100" className="h-full w-full" aria-hidden>{g}
-      <rect x="14" y="14" width="74" height="56" rx="6" fill="#fff" stroke="#1E40AF" strokeWidth="2.5" />
-      {[0, 1, 2, 3].map((i) => <rect key={i} x={24 + i * 15} y={58 - (i + 1) * 9} width="10" height={(i + 1) * 9} rx="2" fill={i === 3 ? '#2563EB' : '#A9C3EA'} />)}
+      <rect x="14" y="14" width="74" height="56" rx="6" fill="#fff" stroke="#004C8F" strokeWidth="2.5" />
+      {[0, 1, 2, 3].map((i) => <rect key={i} x={24 + i * 15} y={58 - (i + 1) * 9} width="10" height={(i + 1) * 9} rx="2" fill={i === 3 ? '#0062B1' : '#A9C3EA'} />)}
       <path d="M24 46 L42 38 L56 42 L80 22" stroke={`url(#ga-${id})`} strokeWidth="3" fill="none" strokeLinecap="round" />
-      <path d="M80 22 l-8 1 4 6z" fill="#D97706" />
+      <path d="M80 22 l-8 1 4 6z" fill="#C8102E" />
       <circle cx="108" cy="66" r="22" fill={`url(#ga-${id})`} /><circle cx="108" cy="66" r="15" fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="2" />
-      <text x="108" y="73" textAnchor="middle" fontSize="20" fontWeight="800" fill="#92400E" fontFamily="Manrope">₹</text>
+      <text x="108" y="73" textAnchor="middle" fontSize="20" fontWeight="800" fill="#9B0F1E" fontFamily="Manrope">₹</text>
     </svg>
   );
 }
@@ -127,8 +127,8 @@ function Split({ a, b }: { a: { label: string; value: number }; b: { label: stri
   return (
     <div className="flex items-center gap-5">
       <svg viewBox="0 0 140 140" className="size-[76px] flex-none -rotate-90" aria-hidden>
-        <circle cx="70" cy="70" r={R} fill="none" stroke="#FBBF24" strokeWidth="18" />
-        <motion.circle cx="70" cy="70" r={R} fill="none" stroke="#1E40AF" strokeWidth="18" strokeDasharray={C} animate={{ strokeDashoffset: C * (1 - share) }} transition={{ duration: .6 }} />
+        <circle cx="70" cy="70" r={R} fill="none" stroke="#ED232A" strokeWidth="18" />
+        <motion.circle cx="70" cy="70" r={R} fill="none" stroke="#004C8F" strokeWidth="18" strokeDasharray={C} animate={{ strokeDashoffset: C * (1 - share) }} transition={{ duration: .6 }} />
       </svg>
       <dl className="grid gap-1 text-[13px]">
         <div className="flex items-center gap-2"><span className="size-3 rounded-full bg-navy" /><dt className="text-charcoal/70">{a.label}</dt><dd className="font-bold">{Math.round(share * 100)}%</dd></div>
@@ -163,7 +163,7 @@ export function CalcPage({ id }: { id: string }) {
   return (
     <>
       <section className="relative overflow-hidden pt-24 pb-4 md:pt-28">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_85%_0%,#E8F0FF,transparent_70%)]" aria-hidden />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_85%_0%,#E6F0F9,transparent_70%)]" aria-hidden />
         <div className="wrap relative">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-[13px] text-charcoal/60">
             <Link to="home" className="hover:text-navy">Home</Link><ChevronRight className="size-3.5" />
@@ -199,8 +199,8 @@ export function CalcPage({ id }: { id: string }) {
           </div>
 
           <div ref={resRef} className="lg:sticky lg:top-24 lg:self-start">
-            <div className="overflow-hidden rounded-[20px] bg-[linear-gradient(135deg,#1E40AF,#163261)] px-5 pb-7 pt-4 text-white shadow-lift" aria-live="polite">
-              <p className="text-[13px] font-semibold text-[#FDE68A]">{res.headline.label}</p>
+            <div className="overflow-hidden rounded-[20px] bg-[linear-gradient(135deg,#004C8F,#163261)] px-5 pb-7 pt-4 text-white shadow-lift" aria-live="polite">
+              <p className="text-[13px] font-semibold text-[#FFB3B6]">{res.headline.label}</p>
               <p className="mt-1 text-[clamp(28px,3vw,36px)] font-extrabold leading-none" style={{ fontWeight: 800 }}><Big text={res.headline.value} /></p>
             </div>
             <div className="-mt-4 rounded-b-[20px] bg-white px-5 pb-4 pt-6 shadow-soft ring-1 ring-charcoal/5">
@@ -213,7 +213,7 @@ export function CalcPage({ id }: { id: string }) {
                 ))}
               </dl>
               {res.split && <div className="mt-3 border-t hairline pt-3"><Split a={res.split.a} b={res.split.b} /></div>}
-              {res.note && <p className="mt-3 rounded-xl bg-sand px-3 py-2 text-[12.5px] leading-snug text-[#92400E]">{res.note}</p>}
+              {res.note && <p className="mt-3 rounded-xl bg-sand px-3 py-2 text-[12.5px] leading-snug text-[#9B0F1E]">{res.note}</p>}
               {c.cta && <div className="mt-3"><Btn to={c.cta.to} className="w-full !min-h-11">{c.cta.label}</Btn></div>}
             </div>
           </div>
@@ -222,7 +222,7 @@ export function CalcPage({ id }: { id: string }) {
 
       <div className={`fixed inset-x-3 bottom-3 z-40 transition-all duration-300 lg:hidden ${resVisible ? 'pointer-events-none translate-y-4 opacity-0' : 'opacity-100'}`} aria-hidden>
         <div className="flex items-center justify-between gap-3 rounded-2xl bg-navy px-4 py-3 text-white shadow-lift">
-          <span className="text-[13px] font-semibold text-[#FDE68A]">{res.headline.label}</span>
+          <span className="text-[13px] font-semibold text-[#FFB3B6]">{res.headline.label}</span>
           <span className="whitespace-nowrap text-[20px] font-extrabold">{res.headline.value}</span>
         </div>
       </div>

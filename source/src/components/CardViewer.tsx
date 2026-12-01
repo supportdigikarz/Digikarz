@@ -37,7 +37,7 @@ export default function CardViewer({ list, start, onClose, compare, toggle }: {
   const onScroll = () => { const t = track.current; if (t) setI(Math.round(t.scrollLeft / t.clientWidth)); };
 
   return (
-    <motion.div className="fixed inset-0 z-[120] flex flex-col bg-[#172554]/95 text-white backdrop-blur-md"
+    <motion.div className="fixed inset-0 z-[120] flex flex-col bg-[#003A70]/95 text-white backdrop-blur-md"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       role="dialog" aria-modal="true" aria-label="Credit card slider">
       {/* top bar */}
@@ -67,10 +67,10 @@ export default function CardViewer({ list, start, onClose, compare, toggle }: {
                   <ul className="mt-5 grid gap-2.5">
                     {c.benefitThemes.map((b) => <li key={b} className="flex items-center gap-3 text-[15.5px]"><span className="grid size-6 place-items-center rounded-full bg-gold/20"><Check className="size-3.5 text-gold" /></span>{b}</li>)}
                   </ul>
-                  <p className="mt-4 text-[14px] text-white/80"><b className="text-[#FDE68A]">Fee:</b> {c.inviteOnly && !c.fee ? 'Invite only' : c.fee ? (c.fee.startsWith('₹') ? `${c.fee} + GST` : c.fee) : 'As per HDFC Bank MITC'}{c.waiver ? ` · Waived if you ${c.waiver.toLowerCase()}` : ''}</p>
+                  <p className="mt-4 text-[14px] text-white/80"><b className="text-[#FFB3B6]">Fee:</b> {c.inviteOnly && !c.fee ? 'Invite only' : c.fee ? (c.fee.startsWith('₹') ? `${c.fee} + GST` : c.fee) : 'As per HDFC Bank MITC'}{c.waiver ? ` · Waived if you ${c.waiver.toLowerCase()}` : ''}</p>
                   <p className="mt-1 text-[12px] text-white/50">Summary from HDFC Bank’s website. Card art is illustrative.</p>
                   <div className="mt-6 flex flex-wrap gap-2">
-                    <Link to={c.id} onClick={onClose} className="inline-flex min-h-12 items-center rounded-full bg-gradient-to-br from-[#FDE68A] via-gold to-[#D97706] px-6 text-[15px] font-bold text-navy">View details</Link>
+                    <Link to={c.id} onClick={onClose} className="inline-flex min-h-12 items-center rounded-full bg-gradient-to-br from-[#FFB3B6] via-gold to-[#C8102E] px-6 text-[15px] font-bold text-navy">View details</Link>
                     <button onClick={() => toggle(c.id)} disabled={!inCmp && compare.length >= 3}
                       className={`inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-[15px] font-semibold ring-1 transition-colors disabled:opacity-40 ${inCmp ? 'bg-white text-navy ring-white' : 'text-white ring-white/35 hover:bg-white/10'}`}>
                       <Scale className="size-4" />{inCmp ? 'Added to compare' : 'Add to compare'}

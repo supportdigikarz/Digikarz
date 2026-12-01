@@ -84,9 +84,9 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
 
   return (
     <Ctx.Provider value={{ me, leads, team: team.filter((t) => t.role !== 'partner'), members: team, loading, reload, toast }}>
-      <div style={zoomed} className="admin-theme min-h-[var(--admin-vh)] bg-[#EEF3FD] font-sans text-charcoal lg:pl-[248px]">
+      <div style={zoomed} className="admin-theme min-h-[var(--admin-vh)] bg-[#EEF4FA] font-sans text-charcoal lg:pl-[248px]">
         {/* desktop sidebar */}
-        <aside className="fixed inset-y-0 left-0 hidden w-[248px] flex-col border-r border-[#DCE6FA] bg-white p-4 text-charcoal lg:flex">
+        <aside className="fixed inset-y-0 left-0 hidden w-[248px] flex-col border-r border-[#D6E4F2] bg-white p-4 text-charcoal lg:flex">
           <div className="flex items-center gap-2.5 px-2 py-2"><LogoMark size={36} /><div><p className="text-[18px] font-bold leading-none">Digi<span className="text-navy">Karz</span></p><p className="mt-1 text-[11.5px] text-charcoal/55">Admin panel</p></div></div>
           <nav className="mt-6 grid gap-1" aria-label="Admin">
             {nav.map(({ to, id, label, I }) => (
@@ -114,7 +114,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
         </header>
 
         <main className="w-full px-3.5 pb-28 pt-4 md:px-6 lg:px-8 lg:pb-12 lg:pt-7">
-          {!LIVE && <p className="mb-4 hidden rounded-2xl bg-sand px-4 py-2.5 text-[13px] text-[#92400E] ring-1 ring-gold/30 lg:block"><b>Demo mode.</b> Sample data saved only in this browser. Connect Supabase (see SETUP.md) to manage real leads.</p>}
+          {!LIVE && <p className="mb-4 hidden rounded-2xl bg-sand px-4 py-2.5 text-[13px] text-[#9B0F1E] ring-1 ring-gold/30 lg:block"><b>Demo mode.</b> Sample data saved only in this browser. Connect Supabase (see SETUP.md) to manage real leads.</p>}
           {err && <p className="mb-4 rounded-2xl bg-[#FBE6E3] px-4 py-3 text-[14px] text-[#A2381F]">{err}</p>}
           {body}
         </main>

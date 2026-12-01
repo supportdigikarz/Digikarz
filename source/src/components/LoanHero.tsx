@@ -11,7 +11,7 @@ export type Feature = { I: LucideIcon; t: string; s: string; tone: string };
 function PhoneMock({ product, labels = ['Amount', 'APR', 'Tenure', 'Fee', 'EMI', 'KFS'], badge = 'Offer from lender', partner = 'Lending partner' }: { product: string; labels?: string[]; badge?: string; partner?: string }) {
   return (
     <div className="relative mx-auto w-[190px]" aria-hidden>
-      <div className="rounded-[30px] bg-[#1E40AF] p-[7px] shadow-[0_30px_60px_-24px_rgba(11,31,63,.55)]">
+      <div className="rounded-[30px] bg-[#004C8F] p-[7px] shadow-[0_30px_60px_-24px_rgba(11,31,63,.55)]">
         <div className="overflow-hidden rounded-[24px] bg-white">
           <div className="flex items-center justify-between px-3 pt-2 text-[8px] font-bold text-charcoal/70"><span>9:41</span><span className="h-1.5 w-10 rounded-full bg-charcoal/80" /><span>●●●</span></div>
           <div className="px-3 pb-3 pt-2">
@@ -65,7 +65,7 @@ export default function LoanHero({ title, intro, more, features, product, formTi
   };
 
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#F5F8FD,#F5F8FF)] pt-28 pb-10 md:pt-32">
+    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#F5F8FD,#F4F8FC)] pt-28 pb-10 md:pt-32">
       <div className="wrap grid gap-8 lg:grid-cols-[1.45fr_1fr] lg:items-start">
         {/* left */}
         <div>
@@ -104,10 +104,10 @@ export default function LoanHero({ title, intro, more, features, product, formTi
 
         {/* right: quick form */}
         <motion.div initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .1 }}
-          className="rounded-[24px] bg-[#1E40AF] p-[5px] shadow-lift lg:sticky lg:top-24">
+          className="rounded-[24px] bg-[#004C8F] p-[5px] shadow-lift lg:sticky lg:top-24">
           <div className="px-5 pb-4 pt-4 text-center">
-            <p className="flex items-center justify-center gap-2 text-[11px] font-bold tracking-wide text-[#FDE68A]"><span className="h-px w-10 bg-gold/60" />◆ APPLY WITH DIGIKARZ ◆<span className="h-px w-10 bg-gold/60" /></p>
-            <p className="mt-1.5 text-[22px] font-bold text-[#FDE68A]">{formTitle}</p>
+            <p className="flex items-center justify-center gap-2 text-[11px] font-bold tracking-wide text-[#FFB3B6]"><span className="h-px w-10 bg-gold/60" />◆ APPLY WITH DIGIKARZ ◆<span className="h-px w-10 bg-gold/60" /></p>
+            <p className="mt-1.5 text-[22px] font-bold text-[#FFB3B6]">{formTitle}</p>
           </div>
           <form onSubmit={submit} noValidate className="rounded-[20px] bg-white p-5 md:p-6">
             <p className="text-center text-[16px] font-semibold leading-snug text-charcoal">{formLine}</p>
@@ -127,7 +127,7 @@ export default function LoanHero({ title, intro, more, features, product, formTi
               {fail && <p className="err">{fail}</p>}
               {done && doneNote && <div role="status" className="rounded-xl bg-ice px-3 py-2.5 text-[13px] leading-snug text-navy ring-1 ring-sapphire/20">{ref && <b className="block">Reference: {ref}</b>}{doneNote}</div>}
               <label className="flex items-start gap-2.5 text-[12.5px] leading-snug text-charcoal/60">
-                <input type="checkbox" className="mt-0.5 size-4 flex-none accent-[#2563EB]" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+                <input type="checkbox" className="mt-0.5 size-4 flex-none accent-[#0062B1]" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
                 <span>By continuing, I agree to the <Link to="terms" className="text-sapphire underline">Terms of Use</Link> and <Link to="privacy" className="text-sapphire underline">Privacy Policy</Link>, and to be contacted about my application.</span>
               </label>
               {tried && errA && <p className="err -mt-2">{errA}</p>}

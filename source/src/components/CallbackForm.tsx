@@ -28,7 +28,7 @@ export default function CallbackForm({ product, source, cardId, cardName, title 
         <div><label htmlFor="cb-m" className="sr-only">Mobile number</label><input id="cb-m" className="field" placeholder="Mobile number" inputMode="numeric" autoComplete="tel-national" value={mobile} onChange={(e) => setMobile(e.target.value.replace(/\D/g, '').slice(0, 10))} aria-invalid={tried && eM} />{tried && eM && <p className="err">Enter a valid 10-digit mobile.</p>}</div>
       </div>
       <label className="mt-2.5 flex items-start gap-2 text-[12.5px] leading-snug text-charcoal/60">
-        <input type="checkbox" className="mt-0.5 size-4 flex-none accent-[#2563EB]" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+        <input type="checkbox" className="mt-0.5 size-4 flex-none accent-[#0062B1]" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
         <span>I agree to the <Link to="terms" className="text-sapphire underline">Terms</Link> and <Link to="privacy" className="text-sapphire underline">Privacy Policy</Link>, and to be called about this.</span>
       </label>
       {tried && !agree && <p className="err">Please accept to continue.</p>}

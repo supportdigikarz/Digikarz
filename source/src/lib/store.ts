@@ -20,16 +20,16 @@ export const RECOVERY = typeof window !== 'undefined' && /(^#|&)type=(recovery|i
 /* ───────── types ───────── */
 export type Product = 'personal' | 'business' | 'securities' | 'card' | 'other';
 export const PRODUCTS: Record<Product, string> = { personal: 'Personal Loan', business: 'Business Loan', securities: 'Loan Against Investments', card: 'Credit Card', other: 'General enquiry' };
-export const PRODUCT_TONE: Record<Product, string> = { personal: '#2563EB', business: '#059669', securities: '#7C3AED', card: '#F97316', other: '#64748B' };
+export const PRODUCT_TONE: Record<Product, string> = { personal: '#004C8F', business: '#0083C9', securities: '#5B6F8F', card: '#ED232A', other: '#8A97AB' };
 
 export type Status = 'new' | 'contacted' | 'docs_pending' | 'sent_to_bank' | 'approved' | 'disbursed' | 'rejected' | 'not_interested';
 export const STATUSES: { id: Status; label: string; card: string; cls: string; open: boolean }[] = [
-  { id: 'new', label: 'New', card: 'New', cls: 'bg-[#E8F0FF] text-[#2563EB]', open: true },
-  { id: 'contacted', label: 'Contacted', card: 'Contacted', cls: 'bg-[#FFF7E6] text-[#B45309]', open: true },
+  { id: 'new', label: 'New', card: 'New', cls: 'bg-[#E6F0F9] text-[#0062B1]', open: true },
+  { id: 'contacted', label: 'Contacted', card: 'Contacted', cls: 'bg-[#F2F6FB] text-[#C8102E]', open: true },
   { id: 'docs_pending', label: 'Docs pending', card: 'Docs pending', cls: 'bg-[#FFF1DC] text-[#A0601A]', open: true },
   { id: 'sent_to_bank', label: 'Sent to bank', card: 'Applied with bank', cls: 'bg-[#EDE7FB] text-[#6247B5]', open: true },
   { id: 'approved', label: 'Sanctioned', card: 'Approved by bank', cls: 'bg-[#E2F3EE] text-[#2F7D6B]', open: true },
-  { id: 'disbursed', label: 'Disbursed', card: 'Card issued', cls: 'bg-[#1E40AF] text-white', open: false },
+  { id: 'disbursed', label: 'Disbursed', card: 'Card issued', cls: 'bg-[#004C8F] text-white', open: false },
   { id: 'rejected', label: 'Rejected', card: 'Rejected', cls: 'bg-[#FBE6E3] text-[#A2381F]', open: false },
   { id: 'not_interested', label: 'Not interested', card: 'Not interested', cls: 'bg-[#EEEEEE] text-[#555]', open: false },
 ];

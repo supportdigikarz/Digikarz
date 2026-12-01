@@ -7,11 +7,11 @@ import type { Card } from '../data/content';
 
 /** Pastel themes: gradient background + check colour */
 export const themes = {
-  blue: { bg: 'bg-[linear-gradient(135deg,#EEF2FF_0%,#F7F8FF_55%,#FFFFFF_100%)]', ring: 'ring-[#C9D3F5]', check: 'bg-[#2563EB]', glow: 'bg-[#2563EB]/25' },
-  pink: { bg: 'bg-[linear-gradient(135deg,#FBEFFF_0%,#FDF6FF_55%,#FFFFFF_100%)]', ring: 'ring-[#EBD2F3]', check: 'bg-[#7C3AED]', glow: 'bg-[#7C3AED]/20' },
+  blue: { bg: 'bg-[linear-gradient(135deg,#EEF2FF_0%,#F7F8FF_55%,#FFFFFF_100%)]', ring: 'ring-[#C9D3F5]', check: 'bg-[#0062B1]', glow: 'bg-[#0062B1]/25' },
+  pink: { bg: 'bg-[linear-gradient(135deg,#FBEFFF_0%,#FDF6FF_55%,#FFFFFF_100%)]', ring: 'ring-[#EBD2F3]', check: 'bg-[#0083C9]', glow: 'bg-[#0083C9]/20' },
   teal: { bg: 'bg-[linear-gradient(135deg,#E6F5F0_0%,#F3FBF8_55%,#FFFFFF_100%)]', ring: 'ring-[#C8E6DB]', check: 'bg-[#2F7D6B]', glow: 'bg-[#2F7D6B]/20' },
   sky: { bg: 'bg-[linear-gradient(135deg,#E6F6FD_0%,#F3FAFE_55%,#FFFFFF_100%)]', ring: 'ring-[#C6E5F3]', check: 'bg-[#475569]', glow: 'bg-[#0EA5E9]/20' },
-  sand: { bg: 'bg-[linear-gradient(135deg,#FBF3E4_0%,#FDF9F1_55%,#FFFFFF_100%)]', ring: 'ring-[#EADBBE]', check: 'bg-[#D97706]', glow: 'bg-[#FBBF24]/25' },
+  sand: { bg: 'bg-[linear-gradient(135deg,#FBF3E4_0%,#FDF9F1_55%,#FFFFFF_100%)]', ring: 'ring-[#EADBBE]', check: 'bg-[#C8102E]', glow: 'bg-[#ED232A]/25' },
 } as const;
 export type Theme = keyof typeof themes;
 
