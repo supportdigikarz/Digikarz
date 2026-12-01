@@ -130,3 +130,17 @@ Already applied to the live database. For a new Supabase project: run `supabase/
 - **Masked Aadhaar only** (UIDAI rules). Never upload a full Aadhaar number.
 - **Automatic deletion:** every night at 3:00 AM IST, documents of leads closed (disbursed / rejected / not interested) for more than **90 days** are deleted. Reopening a lead stops the clock.
 - Every upload, review and deletion is in the lead history and the audit log.
+
+---
+
+## Phase 3: reports & MIS
+
+Admin panel → **Reports** (admins and managers). No setup needed: it works from the existing leads, commissions and partners.
+- **Filters** (one row): period (this month, last month, last 3 months, financial year from 1 April, all time, custom dates), product, team member, partner.
+- **Headline numbers**: leads, disbursed count and amount, conversion, average days from lead to disbursal, commission, partner payouts, net.
+- **Funnel**: how far the period's leads got (rejected / not interested count as worked on).
+- **Charts**: leads per month and disbursed amount per month (last 12 months), product mix and sources.
+- **Tables**: lender-wise (files at bank, sanctioned, rejected, approval rate, amount, commission), team performance, partner performance.
+- **Download MIS**: one Excel-ready CSV with every table above for the chosen filters.
+
+Leads are counted by the day they arrived; disbursals by the day they were disbursed (the commission date).

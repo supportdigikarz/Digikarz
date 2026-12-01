@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { LayoutDashboard, ListChecks, Package, Users, Settings as Cog, LogOut, Globe, RefreshCw, Loader2, KeyRound, Handshake, IndianRupee, ScrollText } from 'lucide-react';
+import { LayoutDashboard, ListChecks, Package, Users, Settings as Cog, LogOut, Globe, RefreshCw, Loader2, KeyRound, Handshake, IndianRupee, ScrollText, BarChart3 } from 'lucide-react';
 import { getSession, listLeads, listMembers, signOut, can, LIVE, ROLES, RECOVERY, type Lead, type Member } from '../lib/store';
 import { Link } from '../lib/router';
 import { LogoMark } from '../components/Nav';
@@ -15,6 +15,7 @@ import Settings from './Settings';
 import Partners from './Partners';
 import Payouts from './Payouts';
 import Audit from './Audit';
+import Reports from './Reports';
 import PartnerApp from './PartnerApp';
 import { seedDsa } from '../lib/dsa';
 
@@ -61,6 +62,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
   const nav = [
     { to: 'admin', id: 'dashboard', label: 'Dashboard', I: LayoutDashboard, show: true },
     { to: 'admin/leads', id: 'leads', label: 'Leads', I: ListChecks, show: true },
+    { to: 'admin/reports', id: 'reports', label: 'Reports', I: BarChart3, show: can(me, 'payouts') },
     { to: 'admin/partners', id: 'partners', label: 'Partners', I: Handshake, show: can(me, 'partners') },
     { to: 'admin/payouts', id: 'payouts', label: 'Payouts', I: IndianRupee, show: can(me, 'payouts') },
     { to: 'admin/products', id: 'products', label: 'Products', I: Package, show: can(me, 'products') },
@@ -80,6 +82,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
   else if (page === 'partners' && can(me, 'partners')) body = <Partners />;
   else if (page === 'payouts' && can(me, 'payouts')) body = <Payouts tab={parts[2]} />;
   else if (page === 'audit' && can(me, 'audit')) body = <Audit />;
+  else if (page === 'reports' && can(me, 'payouts')) body = <Reports />;
   else body = <Dashboard />;
 
   return (
