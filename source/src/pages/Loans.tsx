@@ -1,3 +1,5 @@
+import { startSliq } from '../lib/sliq';
+import { hrefFor } from '../lib/router';
 import { Check, FileText, IdCard, Landmark, Receipt, Wallet, Building, TrendingUp, Plane, Home as HomeIc, GraduationCap, HeartPulse, Package, Factory, LineChart, PieChart, ShieldCheck, Lock, BadgeIndianRupee, Unlock } from 'lucide-react';
 import { Btn, Reveal, SectionHead, Notice } from '../components/ui';
 import { Frame } from '../components/Art';
@@ -97,7 +99,9 @@ export default function LoanPage({ kind }: { kind: Kind }) {
   const las = kind === 'securities';
   return (
     <>
-      <LoanHero {...hero[kind]} leadProduct={kind} image={c.art} applyTo={las ? 'apply-securities' : kind === 'business' ? 'apply-business' : 'apply'} />
+      <LoanHero {...hero[kind]} leadProduct={kind} image={c.art} applyTo={las ? 'apply-securities' : kind === 'business' ? 'apply-business' : 'apply'}
+        onLead={las ? (l) => startSliq({ ref: l.ref, mobile: l.mobile }) : undefined}
+        doneNote={las ? <>Your loan journey opened in a secure window from our lending partner. If you closed it, tap Apply Now again, or <a href={hrefFor('apply-securities')} className="underline">use our form</a>.</> : undefined} />
 
       <section className="band pt-0">
         <div className="wrap">

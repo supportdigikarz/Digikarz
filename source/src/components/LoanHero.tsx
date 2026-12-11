@@ -36,9 +36,11 @@ function PhoneMock({ product, labels = ['Amount', 'APR', 'Tenure', 'Fee', 'EMI',
   );
 }
 
-export default function LoanHero({ title, intro, more, features, product, formTitle, formLine, applyTo, image, phone, trust, cta = 'Apply Now', onDone, doneNote, leadProduct }: {
+export default function LoanHero({ title, intro, more, features, product, formTitle, formLine, applyTo, image, phone, trust, cta = 'Apply Now', onDone, doneNote, leadProduct, onLead }: {
   title: string; intro: string; more: string; features: Feature[]; product: string; formTitle: string; formLine: ReactNode; applyTo?: string; image: ReactNode;
   phone?: { labels: string[]; badge: string; partner: string }; trust?: [LucideIcon, string, string][]; cta?: string; onDone?: () => void; doneNote?: ReactNode; leadProduct?: Product;
+  /** Runs after the lead is saved. Return true if it took over (e.g. opened a partner's journey). */
+  onLead?: (l: { ref: string; name: string; mobile: string }) => Promise<boolean>;
 }) {
   const { go } = useRouter();
   const reduce = useReducedMotion();
@@ -56,8 +58,10 @@ export default function LoanHero({ title, intro, more, features, product, formTi
     prefill.name = name.trim(); prefill.mobile = mobile;
     if (leadProduct) {
       setBusy(true); setFail('');
-      try { const r = await submitLead({ product: leadProduct, source: 'quick_form', name: name.trim(), mobile, consent_comms: true }); setRef(r.ref); }
+      let newRef = '';
+      try { const r = await submitLead({ product: leadProduct, source: 'quick_form', name: name.trim(), mobile, consent_comms: true }); setRef(r.ref); newRef = r.ref; }
       catch { setBusy(false); setFail('We could not send your details right now. Please try again.'); return; }
+      if (onLead && newRef && (await onLead({ ref: newRef, name: name.trim(), mobile }))) { setBusy(false); setDone(true); return; }
       setBusy(false);
     }
     if (onDone) { setDone(true); onDone(); return; }
