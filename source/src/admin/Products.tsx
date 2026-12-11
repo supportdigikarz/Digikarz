@@ -1,3 +1,4 @@
+import { hrefFor } from '../lib/router';
 import { useMemo, useState } from 'react';
 import { Search, ExternalLink } from 'lucide-react';
 import { cards, HDFC_CARDS_URL } from '../data/content';
@@ -34,7 +35,7 @@ export default function Products() {
           <p className="mb-3 text-[13.5px] text-charcoal/60">Switch a product off to hide it from the menu and the home page. Its page link still works, so nothing breaks.</p>
           <ul className="divide-y divide-charcoal/5">{LOAN_KEYS.map((k) => (
             <li key={k.id} className="flex items-center justify-between gap-3 py-3.5">
-              <div><p className="font-semibold">{k.label}</p><a href={`#${k.route}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[12.5px] text-sapphire">Open page <ExternalLink className="size-3" /></a></div>
+              <div><p className="font-semibold">{k.label}</p><a href={hrefFor(k.route)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[12.5px] text-sapphire">Open page <ExternalLink className="size-3" /></a></div>
               <div className="flex items-center gap-2"><span className="text-[12.5px] font-semibold text-charcoal/55">{isVisible(ps, k.id) ? 'Shown' : 'Hidden'}</span>
                 <Switch label={`Show ${k.label}`} on={isVisible(ps, k.id)} onChange={(v) => save({ ...cur(k.id), visible: v }, `${k.label} ${v ? 'shown' : 'hidden'}`)} /></div>
             </li>))}</ul>

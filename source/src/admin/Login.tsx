@@ -1,3 +1,4 @@
+import { hrefFor } from '../lib/router';
 import { useState } from 'react';
 import { Loader2, ShieldCheck, UserCog, Users, Headset, Handshake } from 'lucide-react';
 import { signInDemoPartner } from '../lib/dsa';
@@ -49,7 +50,7 @@ export default function Login({ onIn, notice = '' }: { onIn: (m: Member) => void
             <p className="mt-5 text-[12.5px] text-charcoal/55">When you connect Supabase, this screen becomes a secure email and password sign-in for your team.</p>
           </div>
         )}
-        <a href="#home" className="mt-6 inline-block text-[13.5px] font-semibold text-charcoal/60 hover:text-navy">← Back to website</a>
+        <a href={hrefFor('home')} className="mt-6 inline-block text-[13.5px] font-semibold text-charcoal/60 hover:text-navy">← Back to website</a>
       </div>
     </div>
   );

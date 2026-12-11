@@ -1,3 +1,4 @@
+import { PATH_MODE } from './router';
 /**
  * Document collection: per-product checklists, uploads (team, partner, customer link),
  * review (verify / reject) and secure viewing.
@@ -125,7 +126,7 @@ export async function deleteDoc(d: LeadDoc, actor: string) {
 }
 
 /* ───────── customer upload links ───────── */
-export const uploadPageUrl = (token: string) => `${window.location.origin}${window.location.pathname}#upload/${token}`;
+export const uploadPageUrl = (token: string) => (PATH_MODE ? `${window.location.origin}/upload/${token}` : `${window.location.origin}${window.location.pathname}#upload/${token}`);
 export async function listLinks(leadId: string): Promise<UploadLink[]> {
   if (LIVE) { const c = await sb(); return must(await c.from('upload_links').select('*').eq('lead_id', leadId).order('created_at', { ascending: false })) as UploadLink[]; }
   return ls.get<(UploadLink & { token: string })[]>(DK.links, []).filter((l) => l.lead_id === leadId);

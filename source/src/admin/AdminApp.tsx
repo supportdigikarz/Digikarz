@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { LayoutDashboard, ListChecks, Package, Users, Settings as Cog, LogOut, Globe, RefreshCw, Loader2, KeyRound, Handshake, IndianRupee, ScrollText, BarChart3, CalendarCheck, MessagesSquare, ShieldCheck } from 'lucide-react';
 import { getSession, listLeads, listMembers, signOut, can, LIVE, ROLES, RECOVERY, type Lead, type Member } from '../lib/store';
-import { Link } from '../lib/router';
+import { Link, hrefFor, PATH_MODE } from '../lib/router';
 import { LogoMark } from '../components/Nav';
 import { Ctx, zoomed } from './ui';
 import { NewPasswordForm } from './Settings';
@@ -29,7 +29,7 @@ const linkError = () => {
   if (!p.get('error_code')) return '';
   return p.get('error_code') === 'otp_expired' ? 'That email link has expired or was already used. Type your email and tap “Forgot password?” to get a new one.' : (p.get('error_description') || 'That email link did not work.').replace(/\+/g, ' ');
 };
-const cleanUrl = () => window.history.replaceState(null, '', window.location.pathname + window.location.search + '#admin');
+const cleanUrl = () => window.history.replaceState(null, '', PATH_MODE ? '/admin' : window.location.pathname + window.location.search + '#admin');
 
 export default function AdminApp({ route }: { route: string }) {
   const [me, setMe] = useState<Member | null | undefined>(undefined);
@@ -115,7 +115,7 @@ function Shell({ me, route, onOut }: { me: Member; route: string; onOut: () => v
             ))}
           </nav>
           <div className="mt-auto grid gap-2">
-            <a href="#home" className="flex min-h-10 items-center gap-2 rounded-xl px-3 text-[13.5px] text-charcoal/65 hover:text-navy"><Globe className="size-4" />View website</a>
+            <a href={hrefFor('home')} className="flex min-h-10 items-center gap-2 rounded-xl px-3 text-[13.5px] text-charcoal/65 hover:text-navy"><Globe className="size-4" />View website</a>
             <div className="rounded-2xl bg-ice p-3">
               <p className="truncate text-[14px] font-semibold">{me.name}</p><p className="text-[12px] text-charcoal/55">{ROLES[me.role]} · {LIVE ? 'Live' : 'Demo mode'}</p>
               <button onClick={onOut} className="mt-2 inline-flex items-center gap-1.5 text-[13px] font-semibold text-navy hover:underline"><LogOut className="size-3.5" />Sign out</button>

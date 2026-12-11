@@ -1,5 +1,5 @@
 import { Linkedin, Instagram, Twitter, Youtube, Mail, Phone, MapPin } from 'lucide-react';
-import { Link } from '../lib/router';
+import { Link, hrefFor, useRouter } from '../lib/router';
 import { GatewayLineArt } from './Art';
 import { Logo } from './Nav';
 import { PlaceholderTag } from './ui';
@@ -11,6 +11,7 @@ const cols = [
 ];
 
 export default function Footer() {
+  const { go } = useRouter();
   return (
     <footer className="relative overflow-hidden border-t hairline bg-gradient-to-b from-ivory to-ice/60 pt-12">
       <GatewayLineArt className="pointer-events-none absolute bottom-0 left-1/2 w-[min(1100px,140vw)] -translate-x-1/2 text-navy/[.07]" />
@@ -40,7 +41,7 @@ export default function Footer() {
                   {c.links.map(([to, l]) => (
                     <li key={l}>
                       {to.includes('#') ? (
-                        <a href={`#${to.split('#')[0]}`} onClick={(e) => { e.preventDefault(); location.hash = 'home'; setTimeout(() => document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' }), 350); }} className="text-[15px] text-charcoal/70 transition-colors hover:text-navy">{l}</a>
+                        <a href={hrefFor(to.split('#')[0])} onClick={(e) => { e.preventDefault(); go('home'); setTimeout(() => document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' }), 350); }} className="text-[15px] text-charcoal/70 transition-colors hover:text-navy">{l}</a>
                       ) : (
                         <Link to={to} className="text-[15px] text-charcoal/70 transition-colors hover:text-navy">{l}</Link>
                       )}

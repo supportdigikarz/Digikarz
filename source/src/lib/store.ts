@@ -10,6 +10,7 @@
  * Never save PAN, Aadhaar, bank account numbers or documents here.
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { PATH_MODE } from './router';
 
 const URL = import.meta.env.VITE_SUPABASE_URL;
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -230,7 +231,7 @@ export async function signIn(email: string, password: string): Promise<Member> {
 export async function resetPassword(email: string) {
   const c = await sb();
   // No #admin here: Supabase appends its own #access_token=…&type=recovery, which the router sends to the admin panel.
-  const { error } = await c.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin + window.location.pathname });
+  const { error } = await c.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin + (PATH_MODE ? '/admin' : window.location.pathname) });
   if (error) throw new Error(error.message);
 }
 export const PW_MIN = 8;

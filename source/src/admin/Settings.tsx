@@ -1,3 +1,4 @@
+import { hrefFor } from '../lib/router';
 import { useState } from 'react';
 import { setSla } from '../lib/tasks';
 import { CustomerAlertsPanel } from './Alerts';
@@ -30,7 +31,7 @@ export default function Settings({ onOut }: { onOut: () => void }) {
       <Panel title="Data">
         <div className="flex flex-wrap gap-2">
           {can(me, 'export') && <button className={btnPrimary} onClick={() => { download(`digikarz-all-leads-${today()}.csv`, toCSV(leads, team)); toast(`Exported ${leads.length} leads`); }}><Download className="size-4" />Export all leads (Excel / CSV)</button>}
-          {!LIVE && <button className={btnGhost} onClick={async () => { if (!window.confirm('Reset the demo? All demo changes in this browser will be replaced with fresh sample data.')) return; resetDemo(); window.location.hash = 'admin'; window.location.reload(); }}><RotateCcw className="size-4" />Reset demo data</button>}
+          {!LIVE && <button className={btnGhost} onClick={async () => { if (!window.confirm('Reset the demo? All demo changes in this browser will be replaced with fresh sample data.')) return; resetDemo(); window.location.href = hrefFor('admin'); window.location.reload(); }}><RotateCcw className="size-4" />Reset demo data</button>}
           <button className={btnGhost} onClick={() => reload().then(() => toast('Refreshed'))}>Refresh</button>
         </div>
         <p className="mt-3 text-[12.5px] text-charcoal/55">Exported files hold customer details. Store them safely and share only inside your team.</p>
@@ -41,7 +42,7 @@ export default function Settings({ onOut }: { onOut: () => void }) {
         ))}</ul>
       </Panel>
       <Panel title="Website">
-        <div className="flex flex-wrap gap-2"><a href="#home" className={btnGhost}><Globe className="size-4" />Open website</a><a href="#track" className={btnGhost}><Search className="size-4" />Customer tracking page</a></div>
+        <div className="flex flex-wrap gap-2"><a href={hrefFor('home')} className={btnGhost}><Globe className="size-4" />Open website</a><a href={hrefFor('track')} className={btnGhost}><Search className="size-4" />Customer tracking page</a></div>
         <p className="mt-3 text-[12.5px] text-charcoal/55">Customers track their application with the reference number (starts with DK) and their mobile number.</p>
       </Panel>
     </div>

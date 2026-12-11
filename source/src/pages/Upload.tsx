@@ -1,10 +1,11 @@
+import { hrefFor } from '../lib/router';
 import { useEffect, useRef, useState } from 'react';
 import { Loader2, ShieldCheck, Upload as UploadIcon, CheckCircle2, Clock, XCircle, CircleDashed, Lock } from 'lucide-react';
 import { PRODUCTS } from '../lib/store';
 import { linkInfo, customerUpload, summarise, checkFile, DOC_HINTS, ACCEPT, MAX_MB, type LinkInfo } from '../lib/docs';
 import { LogoMark } from '../components/Nav';
 
-/** Public page a customer opens from their private upload link: #upload/<token>. No login. */
+/** Public page a customer opens from their private upload link: /upload/<token> (or #upload/<token> in previews). No login. */
 export default function CustomerUpload({ token }: { token: string }) {
   const [info, setInfo] = useState<LinkInfo | null | undefined>(undefined);
   const [busy, setBusy] = useState(''); const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -31,7 +32,7 @@ export default function CustomerUpload({ token }: { token: string }) {
             <div className="mt-8 rounded-[26px] bg-white p-6 shadow-soft">
               <h1 className="text-[22px] font-bold">This link isn’t working</h1>
               <p className="mt-2 text-[15px] text-charcoal/70">It may have expired (links work for 7 days), been switched off, or your application may already be closed. Please ask your DigiKarz advisor for a new link.</p>
-              <a href="#home" className="mt-4 inline-block font-semibold text-sapphire">Go to the DigiKarz website</a>
+              <a href={hrefFor('home')} className="mt-4 inline-block font-semibold text-sapphire">Go to the DigiKarz website</a>
             </div>
           ) : (
             <>
